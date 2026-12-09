@@ -1,0 +1,58 @@
+<p-treetable [value]="nodes()" [columns]="personCols()" class="person-result-table"  [scrollable]="true" scrollHeight="260px"
+  class="p-treetable-sm text-xs">
+  <ng-template #colgroup let-columns>
+    <colgroup>
+      @for (col of columns; track col.field) {
+      <col [style.width]="col.width" />
+      }
+    </colgroup>
+  </ng-template>
+
+  <!-- MAIN HEADER -->
+  <ng-template #header let-columns>
+    <tr class="main-header-row">
+      @for (col of columns; track col.field) {
+      <th class="bg-gray-300 text-[#002d62] font-bold h-5! py-0! px-2! border-b! border-b-white!
+       border-r! border-r-white!  divide-x divide-white">
+        {{ col.header }}
+      </th>
+      }
+    </tr>
+  </ng-template>
+
+  <!-- BODY ROWS -->
+  <ng-template #body let-rowNode let-rowData="rowData" let-columns="columns">
+    <tr [ttRow]="rowNode" class="hover:bg-blue-50/50">
+      @for (col of columns; track col.field) {
+      <td class="text-xs border-0  text-[#002d62]! ">
+        @switch (col.field) {
+        @case ('alert') {
+        @if (rowData.alert) {
+        <i class="pi pi-exclamation-triangle text-amber-500"></i>
+        }
+        }
+        @case ('icon') {
+        @if (rowData.icon) {
+        <i [class]="rowData.icon" class="text-[#002d62]"></i>
+        }
+        }
+        @case ('personName') {
+        <p-treetable-toggler [rowNode]="rowNode" />
+        <span>{{ rowData.personName }}</span>
+        }
+        @case ('actions') {
+        @if (rowData.personId) {
+        <button type="button" class="text-[#002d62] hover:underline font-semibold cursor-pointer">
+          View
+        </button>
+        }
+        }
+        @default {
+        {{ rowData[col.field] }}
+        }
+        }
+      </td>
+      }
+    </tr>
+  </ng-template>
+</p-treetable>

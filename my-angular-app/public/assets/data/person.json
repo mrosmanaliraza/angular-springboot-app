@@ -1,0 +1,39 @@
+[
+  {
+    "data": {
+      "alert": true,
+      "icon": "pi pi-user",
+      "personName": "Smith, John",
+      "personId": "P-5001",
+      "dob": "04/12/1988",
+      "age": 38,
+      "gender": "M",
+      "ssn": "***-**-4521",
+      "address": "123 Main St, 10001",
+      "phone": "555-0101"
+    },
+    "children": [
+      {
+        "data": {
+          "personName": "Associated Case: Family One",
+          "personId": "70001",
+          "address": "PO Box 22..."
+        }
+      }
+    ]
+  },
+  {
+    "data": {
+      "alert": false,
+      "icon": "pi pi-user",
+      "personName": "Doe, Jane",
+      "personId": "P-5002",
+      "dob": "09/25/1995",
+      "age": 31,
+      "gender": "F",
+      "ssn": "***-**-8834",
+      "address": "456 Oak Ave, 90210",
+      "phone": "555-0149"
+    }
+  }
+]

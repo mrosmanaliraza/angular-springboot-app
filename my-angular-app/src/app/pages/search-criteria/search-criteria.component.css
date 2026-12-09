@@ -1,0 +1,9 @@
+:host ::ng-deep .app-inner-tabs .p-tabpanels {
+  padding: 1.25rem 0.5rem;
+  overflow: visible;
+}
+
+:host ::ng-deep .app-inner-tabs .p-tabpanel {
+  position: relative;
+  z-index: 1;
+}

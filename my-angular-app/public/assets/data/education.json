@@ -1,0 +1,153 @@
+
+  [
+    {
+      "id": "crs-101",
+      "title": "Modern Angular: Signals & Standalone Components",
+      "category": "Web Development",
+      "level": "Intermediate",
+      "instructor": {
+        "name": "Sarah Jenkins",
+        "avatar": "https://pravatar.cc",
+        "title": "Senior Frontend Architect"
+      },
+      "durationHours": 14.5,
+      "lessonsCount": 42,
+      "enrolledCount": 12450,
+      "price": 49.99,
+      "isFree": false,
+      "tags": [
+        "Angular",
+        "TypeScript",
+        "RxJS",
+        "Signals"
+      ],
+      "publishedDate": "2026-01-15",
+      "syllabus": [
+        {
+          "module": 1,
+          "title": "Standalone Architecture",
+          "durationMinutes": 95
+        },
+        {
+          "module": 2,
+          "title": "Reactive State with Signals",
+          "durationMinutes": 140
+        },
+        {
+          "module": 3,
+          "title": "Server-Side Rendering & Hydration",
+          "durationMinutes": 110
+        }
+      ]
+    },
+    {
+      "id": "crs-102",
+      "title": "Python for Data Science and Machine Learning",
+      "category": "Data Science",
+      "level": "Beginner",
+      "instructor": {
+        "name": "Dr. Aris Thorne",
+        "avatar": "https://pravatar.cc",
+        "title": "Lead Data Scientist"
+      },
+      "durationHours": 22.0,
+      "lessonsCount": 68,
+      "enrolledCount": 34200,
+      "price": 59.99,
+      "isFree": false,
+      "tags": [
+        "Python",
+        "Pandas",
+        "Scikit-Learn",
+        "NumPy"
+      ],
+      "publishedDate": "2025-11-02",
+      "syllabus": [
+        {
+          "module": 1,
+          "title": "Python Crash Course",
+          "durationMinutes": 180
+        },
+        {
+          "module": 2,
+          "title": "Data Analysis with Pandas",
+          "durationMinutes": 240
+        },
+        {
+          "module": 3,
+          "title": "Supervised Learning Models",
+          "durationMinutes": 310
+        }
+      ]
+    },
+    {
+      "id": "crs-103",
+      "title": "UI/UX Design Systems with Figma",
+      "category": "Design",
+      "level": "Beginner",
+      "instructor": {
+        "name": "Maya Lin",
+        "avatar": "https://pravatar.cc",
+        "title": "Principal Product Designer"
+      },
+      "durationHours": 8.5,
+      "lessonsCount": 24,
+      "enrolledCount": 8900,
+      "price": 0,
+      "isFree": true,
+      "tags": [
+        "Figma",
+        "Design Systems",
+        "Accessibility",
+        "Prototyping"
+      ],
+      "publishedDate": "2026-02-20",
+      "syllabus": [
+        {
+          "module": 1,
+          "title": "Tokens & Variables",
+          "durationMinutes": 110
+        },
+        {
+          "module": 2,
+          "title": "Auto-Layout Mastery",
+          "durationMinutes": 135
+        }
+      ]
+    },
+    {
+      "id": "crs-104",
+      "title": "Cloud Native Microservices with Docker & Kubernetes",
+      "category": "DevOps",
+      "level": "Advanced",
+      "instructor": {
+        "name": "Marcus Vance",
+        "avatar": "https://pravatar.cc",
+        "title": "Cloud Infrastructure Engineer"
+      },
+      "durationHours": 18.0,
+      "lessonsCount": 51,
+      "enrolledCount": 6120,
+      "price": 74.99,
+      "isFree": false,
+      "tags": [
+        "Docker",
+        "Kubernetes",
+        "CI/CD",
+        "AWS"
+      ],
+      "publishedDate": "2025-09-10",
+      "syllabus": [
+        {
+          "module": 1,
+          "title": "Containerizing Applications",
+          "durationMinutes": 150
+        },
+        {
+          "module": 2,
+          "title": "Kubernetes Pods, Services & Ingress",
+          "durationMinutes": 290
+        }
+      ]
+    }
+  ]

@@ -1,0 +1,115 @@
+<p-treetable [value]="tagged()" [columns]="mainCols" class="case-tree-table p-treetable-sm text-xs" [scrollable]="true"
+  scrollHeight="260px" styleClass="p-treetable-sm text-xs">
+  <!-- [value]=tagged() -->
+
+  <ng-template #colgroup let-columns>
+    <colgroup>
+      @for (col of columns; track col.field) {
+      <col [style.width]="col.width" />
+      }
+    </colgroup>
+  </ng-template>
+
+
+  <ng-template #header let-columns>
+    <tr class="main-header-row">
+      @for (col of columns; track col.field) {
+      <th class="text-[#002d62] font-bold rounded-sm  px-2 py-1 whitespace-nowrap text-xs"> {{ col.header }} </th>
+      }
+    </tr>
+  </ng-template>
+
+  <ng-template #body let-rowNode let-rowData="rowData" let-columns="columns" let-rowindex = "rowIndex">
+    @if (rowNode.level >= 2) {
+     <tr [ttRow]="rowNode" class="sub-table-row " [style.padding-left.px]="120">
+      <td [attr.colspan]="columns.length" [style.padding-left.px]="rowNode.level === 2 ? 120 : 150"
+        class="!py-0 !pr-4 !pl-[140px] !border-0">
+        <div class="flex items-start gap-1">
+
+          <!-- fixed-width slot so grids stay aligned whether or not a toggler exists -->
+          <div class="w-5 shrink-0 pt-0.5 [&_button]:!ml-0">
+            @if (rowNode.node.children?.length) {
+            <p-treetable-toggler [rowNode]="rowNode" />
+            }
+          </div>
+          <div class="w-full max-w-4xl" [class.border-[#002d62]]="rowNode.level >= 3" [class.ml-6]="rowNode.level >= 3">
+            <!-- SUB-HEADER (Only on first child row) -->
+            @if (rowNode.node === (rowNode.parent?.children ?? rowNode.parent?.node?.children)?.[0]) {
+            <!-- <div class="grid items-center bg-[#c9c9c9] text-black text-xs font-normal h-[18px] leading-none border-b
+                   border-white" [style.grid-template-columns]="getSubGridTemplate(rowNode)"> -->
+              <div [style.grid-template-columns]="getSubGridTemplate(rowNode)"
+               class=" grid items-center  bg-[#c9c9c9] sub-table-header-base ">
+              @for (subCol of getSubCols(rowNode); track subCol.field) {
+              <div class="px-1.5 truncate border-r border-white last:border-r-0">
+                {{ subCol.header }}
+              </div>
+              }
+            </div>
+            }
+
+            <!-- SUB-DATA ROW (Always renders all N grid cells so columns never shift left) -->
+            <div class="grid items-center hover:bg-blue-50/40 text-gray-800 text-xs h-[22px] border-b border-gray-200 
+              border-0!" [style.grid-template-columns]="getSubGridTemplate(rowNode)"  
+              [class]="siblingIndex(rowNode) % 2 === 0 ? 'bg-white' : 'bg-gray-100'"
+             [class.bg-[#c9c9c9]]="rowNode.level === 2" [class.bg-[#e3e8ef]]="rowNode.level >= 3">
+              @for (subCol of getSubCols(rowNode); track subCol.field) {
+              <div class="px-1.5 truncate">
+                {{ rowData?.[subCol.field] ?? '' }}
+              </div>
+              }
+            </div>
+          </div>
+        </div>
+      </td>
+    </tr>
+
+    } @else {
+    <!-- LEVEL 0 & LEVEL 1 ROWS -->
+    <tr [ttRow]="rowNode" class="hover:bg-blue-50/50">
+      @for (col of columns; track col.field) {
+      <td class="text-xs" class="">
+        @switch (col.field) {
+        @case ('alert') { @if (rowData.alert) { <i class="pi pi-exclamation-triangle text-amber-500"></i> } }
+        @case ('select') { @if (rowData.caseId) { <input type="checkbox" class="cursor-pointer" /> } }
+        @case ('lock') { @if (rowData.lock) { <i class="pi pi-lock text-red-600"></i> } }
+        @case ('icon') {
+        @if (rowData.collapsedicon || rowData.customicon) {
+        <img
+          [src]="rowNode.expanded ? (rowData.expandedicon || rowData.collapsedicon) : (rowData.collapsedicon || rowData.customicon)"
+          alt="" class="w-4 h-4 inline-block" class="category-icon" />
+        }
+        }
+        @case ('caseName') {
+        <div class="category-toggler-container">
+          <p-treetable-toggler [rowNode]="rowNode" />
+          <span class="">{{ rowData.caseName }}</span>
+        </div>
+
+        }
+        @case ('actions') {
+        @if (rowData.caseId) {
+        <button type="button" class="text-[#002d62] hover:underline font-semibold cursor-pointer">
+          View
+        </button>
+        }
+        }
+        @default {
+        {{ rowData[col.field] }}
+        }
+        }
+      </td>
+      }
+    </tr>
+    }
+
+
+  </ng-template>
+
+  <ng-template #emptymessage>
+    <tr>
+      <td [attr.colspan]="mainCols.length" class="text-center py-6 text-gray-500">
+        {{ emptyMessage() }}
+      </td>
+    </tr>
+  </ng-template>
+</p-treetable>

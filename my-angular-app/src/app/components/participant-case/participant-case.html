@@ -1,0 +1,616 @@
+<div class="container">
+  <div class="case-tree-card ">
+    <div class="row gx-0">
+      <div class="col-12 col-md-6">
+        <p-treetable class="case-tree-table" [value]="caseNode" [columns]="caseColumns" [scrollable]="false"
+                     scrollHeight="400px" [tableStyle]="{'min-width':'80rem'}">
+
+          <!-- 1. MAIN HEADER -->
+          <ng-template #header>
+            <tr>
+              @for (col of caseColumns; track col.field) {
+                <th [style.width]="col.width"><strong>{{ col.header }}</strong></th>
+              }
+            </tr>
+          </ng-template>
+
+          <!-- LEVEL 0: Main Case Row Data-->
+          <ng-template #body  let-rowNode let-rowData="rowData">
+            @if (rowNode.level === 0) {
+              <tr [ttRow]="rowNode" class="case-row">
+                @for (col of caseColumns; track col.field) {
+                  <td [style.width]="col.width">
+                    @if (col.field === 'alert') {
+                      @if (rowData.alert) {
+                        <i class="pi pi-exclamation-circle alert-icon"></i>
+                      }
+                    } @else if (col.field === 'select') {
+                      <i class="pi pi-check-square select-icon"></i>
+                    } @else if (col.field === 'lock') {
+                      @if (rowData.locked) {
+                        <i class="pi pi-lock lock-icon"></i>
+                      }
+                    } @else if (col.field === 'icon') {
+                      <span class="tree-icon-cell">
+                            <p-treetable-toggler [rowNode]="rowNode"></p-treetable-toggler>
+                        @let level2Icon = getDynamicIcon(rowNode);
+                        @if (level2Icon.isImage) {
+                          <img [src]="level2Icon.value" class="sub-row-img-icon" alt="icon">
+                        } @else {
+                          <i [class]="rowNode.expanded ? 'pi pi-folder-open case-icon' : 'pi pi-folder case-icon'"></i>
+                        }
+                          </span>
+                    } @else if (col.field === 'caseName' || col.field === 'actions') {
+                      <span class="text-primary">{{ rowData[col.field] }}</span>
+                    } @else {
+                      {{ rowData[col.field] }}
+                    }
+                  </td>
+                }
+              </tr>
+            }
+
+            <!-- LEVEL 1: Category Bars (Activity Note, Placement / SERVICE, etc.) -->
+            <!--             @if (rowNode.level === 1) {-->
+            <!--            <tr [ttRow]="rowNode" class="category-row">-->
+            <!--                @for (col of caseColumns; track col.field) {-->
+            <!--                <td [style.width]="col.width">-->
+            <!--                    @if (col.field === 'icon') {-->
+            <!--                    <span class="tree-icon-cell">-->
+            <!--                        <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>-->
+            <!--                        <i class="category-icon" [class]="rowData.icon || 'pi pi-folder'"></i>-->
+            <!--                    </span>-->
+            <!--                    }-->
+            <!--                    @if (col.field === 'caseName') {-->
+            <!--                    <span class="category-text-label">{{ rowData.caseName }}</span>-->
+            <!--                    }-->
+            <!--                </td>-->
+            <!--                }-->
+            <!--            </tr>-->
+            <!--            }   LEVEL 1 END: Category Bars &ndash;&gt;-->
+
+            <!-- LEVEL 1: Category Bars (Activity Note, Placement / SERVICE, etc.) -->
+            <!--            @if (rowNode.level === 1) {-->
+            <!--              <tr [ttRow]="rowNode" class="category-row">-->
+            <!--                @for (col of caseColumns; track col.field; let i = $index) {-->
+            <!--                  <td [style.width]="col.width">-->
+            <!-- Render the Toggler and Category Icon in the 4th column (or 'icon' field) -->
+            <!--                    @if (col.field === 'icon') {-->
+            <!--                      <span class="tree-icon-cell d-inline flex align-items-center">-->
+            <!--                            <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>-->
+            <!--                        @let level1Icon = getDynamicIcon(rowNode);-->
+            <!--                        @if (level1Icon.isImage) {-->
+            <!--                          <img [src]="level1Icon.value" class="sub-row-img-icon" alt="icon">-->
+            <!--                        }@else{-->
+            <!--                          <i class="category-icon" [ngClass]="rowData.icon || 'pi pi-folder'"></i>-->
+            <!--                        }-->
+            <!--                        </span>-->
+            <!--                    }-->
+
+            <!--                    @if (col.field === 'caseName') {-->
+            <!--                      <span class="category-text-label">{{ rowData.caseName }}</span>-->
+            <!--                    }-->
+            <!--                  </td>-->
+            <!--                }-->
+            <!--              </tr>-->
+            <!--            }-->
+
+
+            <!-- LEVEL 1: Category Bars (Activity Note, Placement / SERVICE, etc.) -->
+            @if (rowNode.level === 1) {
+              <tr [ttRow]="rowNode" class="category-row">
+                @for (col of caseColumns; track col.field; let i = $index) {
+                  <td [style.width]="col.width">
+                    @if (col.field === 'icon') {
+                      <div class="category-toggler-container">
+                        <!-- <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>-->
+                      </div>
+                    }
+                    <!-- 2. Combine the category ICON and TEXT together in the 'caseName' column cell -->
+                    @if (col.field === 'caseName') {
+                      <div class="category-content-cell">
+                       <p-treetable-toggler [rowNode]="rowNode"></p-treetable-toggler>
+                        @let level1Icon = getDynamicIcon(rowNode);
+                        @if (level1Icon.isImage) {
+                          <img [src]="level1Icon.value" class="sub-row-img-icon" alt="icon">
+                        } @else {
+                          <i class="category-icon" [ngClass]="rowData.icon || 'pi pi-folder'"></i>
+                        }
+                        <span class="category-text-label">{{ rowData.caseName }}</span>
+                      </div>
+                    }
+                    <!-- 3. Safe fallback spacing for the rest of the columns -->
+                    @if (col.field !== 'icon' && col.field !== 'caseName') {
+                      <!--                      &nbsp;-->
+                    }
+                  </td>
+                }
+              </tr>
+            }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            <!-- LEVEL 2: Activity NOTE HEADER DATA -->
+            @if (rowNode.level === 2 && (rowNode.parent?.data?.caseName === 'Activity Note' ||
+              rowNode.parent?.data?.caseName === 'Activity Notes')) {
+              @if (rowNode.parent?.children?.[0] === rowNode.node) {
+                <tr [ttRow]="rowNode" class="detail-header-row header-border-fix">
+                  <td [attr.colspan]="caseColumns.length" class="p-0">
+                    <div class="sub-table-header-base indent-140">
+                      <div class="sub-table-header-spacer"></div>
+                      <div class="sub-table-header-track">
+                        @for (aCol of activityCaseColumns; track aCol.field; let last = $last) {
+                          @if (last) {
+                            <div class="sub-header-cell-last">
+                              {{ aCol.header }}
+                            </div>
+                          } @else {
+                            <div [style.width]="$any(aCol).width || '160px'" class="sub-header-cell">
+                              {{ aCol.header }}
+                            </div>
+                          }
+                        }
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              }
+
+              <!-- Activity NOTE ROW DATA -->
+              <tr [ttRow]="rowNode" class="detail-data-row activity-data-row">
+                <td [attr.colspan]="caseColumns.length" class="p-0 border-0">
+                  <div class="sub-table-row-base indent-140"
+                       [ngClass]="rowNode.parent?.children?.indexOf(rowNode.node) % 2 === 0 ? 'bg-sub-white': 'bg-sub-grey'">
+                    <div class="sub-table-data-spacer">
+                       <p-treetable-toggler [rowNode]="rowNode"></p-treetable-toggler>
+                      @let level2Icon = getDynamicIcon(rowNode);
+                      @if (level2Icon.isImage) {
+                        <img [src]="level2Icon.value" class="sub-row-img-icon" alt="icon"/>
+                      } @else {
+                        <i class="pi pi-file-edit text-edit"></i>
+                      }
+                    </div>
+                    <div class="sub-table-data-track">
+                      @for (aCol of activityCaseColumns; track aCol.field; let last = $last; let i = $index) {
+                        @if (last) {
+                          <div class="sub-data-cell-last text-dark text-truncate">
+                            {{ rowData[aCol.field] }}
+                          </div>
+                        } @else {
+                          <div [class.text-primary]="i === 0" [style.width]="$any(aCol).width || '160px'"
+                               class="sub-data-cell text-dark text-truncate">
+                            {{ rowData[aCol.field] }}
+                          </div>
+                        }
+                      }
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            }
+
+
+            <!-- LEVEL 2: Placement / Service  HEADER DATA-->
+            @if (rowNode.level === 2 && rowNode.parent?.data?.caseName === 'Placement/Services') {
+              @if (rowNode.parent?.children?.[0] === rowNode.node) {
+                <tr [ttRow]="rowNode" class="detail-header-row header-border-fix">
+                  <td [attr.colspan]="caseColumns.length" class="p-0">
+                    <div class="sub-table-header-base indent-172">
+                      <div class="sub-table-header-spacer"></div>
+                      <div class="sub-table-header-track">
+                        @for (pCol of placementCaseColumns; track pCol.field) {
+                          <div [style.width]="$any(pCol).width || '160px'" class="sub-header-cell">{{
+                              pCol.header
+                            }}
+                          </div>
+                        }
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              }
+              <!-- LEVEL 2: Placement / Service BODY ROW DATA-->
+              <tr [ttRow]="rowNode" class="detail-data-row placement-data-row">
+                <td [attr.colspan]="caseColumns.length" class="p-0">
+                  <div class="sub-table-row-base indent-172"
+                       [ngClass]="rowNode.parent?.children?.indexOf(rowNode.node) % 2 === 0 ? 'bg-sub-white' : 'bg-sub-grey'">
+                    <div class="sub-table-data-spacer">
+                      <p-treetable-toggler [rowNode]="rowNode"></p-treetable-toggler>
+                      @let level2Icon = getDynamicIcon(rowNode);
+                      @if (level2Icon.isImage) {
+                        <img [src]="level2Icon.value" class="sub-row-img-icon" alt="icon">
+                      } @else {
+                        <i class="pi pi-home"></i>
+                      }
+                    </div>
+                    <div class="sub-table-header-track">
+                      @for (pCol of placementCaseColumns; track pCol.field; let i = $index; let last = $last) {
+                        @if (last) {
+                          <div class="sub-data-cell-last"
+                               [ngClass]="i === 0 ? 'text-primary-force' : 'text-dark-force'">
+                            {{ rowData[pCol.field] }}
+                          </div>
+                        } @else {
+                          <div [ngClass]="i === 0 ? 'text-primary-force' : 'text-dark-force'"
+                               [style.width]="$any(pCol).width || '160px'"
+                               class="sub-data-cell text-dark text-truncate">{{ rowData[pCol.field] }}
+                          </div>
+                        }
+                      }
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            }
+
+            <!-- LEVEL 3: Rate Setting HEADER DATA-->
+            @if (rowNode.level === 3) {
+              @if (rowNode.parent?.children?.[0] === rowNode.node) {
+                <tr class="detail-header-row header-border-fix">
+                  <td [attr.colspan]="caseColumns.length" class="p-0">
+                    <div class="sub-table-header-base indent-204">
+                      <div class="sub-table-header-spacer"></div>
+                      <div class="sub-table-header-track">
+                        @for (rCol of rateSettingColumns; track rCol.field) {
+                          <div [style.width]="$any(rCol).width || '160px'" class="sub-header-cell">{{
+                              rCol.header
+                            }}
+                          </div>
+                        }
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              }
+              <!-- LEVEL 3: Rate Setting BODY DATA-->
+              <tr [ttRow]="rowNode" class="detail-data-row rate-setting-data-row">
+                <td [attr.colspan]="caseColumns.length" class="p-0">
+                  <div class="sub-table-row-base indent-204"
+                       [ngClass]="rowNode.parent?.children?.indexOf(rowNode.node) % 2 === 0 ? 'bg-sub-white' : 'bg-sub-grey'">
+                    <div class="sub-table-data-spacer">
+                      @let level3Icon = getDynamicIcon(rowNode);
+                      @if (level3Icon.isImage) {
+                        <img [src]="level3Icon.value" class="sub-row-img-icon" alt="icon">
+                      } @else {
+                        <i class="pi pi-home "></i>
+                      }
+                    </div>
+                    <div class="sub-table-data-track">
+                      @for (rCol of rateSettingColumns; track rCol.field; let i = $index; let last = $last) {
+                        @if (last) {
+                          <div class="sub-data-cell-last text-truncate"
+                               [ngClass]="i === 0 ? 'text-primary fw-bold' : 'text-dark'">
+                            {{ rowData[rCol.field] }}
+                          </div>
+                        } @else {
+                          <div [ngClass]="i === 0 ? 'text-primary-force' : 'text-dark-force'"
+                               [style.width]="$any(rCol).width || '160px'" class="sub-data-cell text-truncate">{{
+                              rowData[rCol.field]
+                            }}
+                          </div>
+                        }
+                      }
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            }
+
+            <!-- LEVEL 2: Education  HEADER Data -->
+            @if (rowNode.level === 2 && rowNode.parent?.data?.caseName === 'Education') {
+              @if (rowNode.parent?.children?.[0] === rowNode.node) {
+                <tr class="detail-header-row header-border-fix">
+                  <td [attr.colspan]="caseColumns.length" class="p-0">
+                    <div class="sub-table-header-base indent-140">
+                      <div class="sub-table-header-spacer"></div>
+                      <div class="sub-table-header-track">
+                        @for (eCol of educationCaseColumns; track eCol.field; let last = $last) {
+                          @if (last) {
+                            <div class="sub-header-cell-last">{{ eCol.header }}</div>
+                          } @else {
+                            <div [style.width]="eCol.width || '160px'" class="sub-header-cell">{{ eCol.header }}
+                            </div>
+                          }
+                        }
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              }
+              <!-- LEVEL 2: Education  BODY Data -->
+              <tr [ttRow]="rowNode" class="detail-data-row education-data-row">
+                <td [attr.colspan]="caseColumns.length" class="p-0">
+                  <div class="sub-table-row-base indent-140"
+                       [ngClass]="rowNode.parent?.children?.indexOf(rowNode.node ) % 2 === 0 ? 'bg-sub-white' : 'bg-sub-grey'">
+                    <div class="sub-table-data-spacer">
+                      <p-treetable-toggler [rowNode]="rowNode"></p-treetable-toggler>
+                      @let level2Icon = getDynamicIcon(rowNode);
+                      @if (level2Icon.isImage) {
+                        <img [src]="level2Icon.value" class="sub-row-img-icon" alt="icon">
+                      } @else {
+                        <i class="pi pi-graduation-cap text-black"></i>
+                      }
+                    </div>
+                    <div class="sub-table-data-track">
+                      @for (elCol of educationCaseColumns; track elCol.field; let i = $index; let last = $last) {
+                        @if (last) {
+                          <div class="sub-data-cell-last">{{ rowData[elCol.field] }}</div>
+                        } @else {
+                          <div [class.text-primary]="i === 1" [style.width]="$any(elCol).width || '160px'"
+                               class="sub-data-cell text-dark text-truncate">
+                            {{ rowData[elCol.field] }}
+                          </div>
+                        }
+                      }
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            }
+
+            <!-- LEVEL 2: Assignment HEADER Data -->
+            @if (rowNode.level === 2 && rowNode.parent?.data?.caseName === 'Assignment') {
+              @if (rowNode.parent?.children?.[0] === rowNode.node) {
+                <tr class="detail-header-row header-border-fix">
+                  <td [attr.colspan]="caseColumns.length" class="p-0">
+                    <div class="sub-table-header-base indent-172">
+                      <div class="sub-table-header-spacer"></div>
+                      <div class="sub-table-header-track">
+                        @for (aCol of assignmentCaseColumns; track aCol.field; let i = $index; let last = $last) {
+                          @if (last) {
+                            <div class="sub-header-cell-last text-truncate"></div>
+                          } @else {
+                            <div [style.width]="$any(aCol).width || '160px'" class="sub-header-cell">
+                              {{ aCol.header }}
+                            </div>
+                          }
+                        }
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              }
+              <!-- LEVEL 2: Assignment BODY Data -->
+              <tr [ttRow]="rowNode" class="detail-data-row assignment-data-row">
+                <td [attr.colspan]="caseColumns.length" class="p-0">
+                  <div class="sub-table-row-base indent-172">
+                    <div class="sub-table-data-spacer">
+                       <p-treetable-toggler [rowNode]="rowNode"></p-treetable-toggler>
+                      @let level2Icon = getDynamicIcon(rowNode);
+                      @if (level2Icon.isImage) {
+                        <img [src]="level2Icon.value" class="sub-row-img-icon" alt="icon">
+                      } @else {
+                        <i class="pi pi-clipboard text-assignment"></i>
+                      }
+                    </div>
+                    <div class="sub-table-data-track">
+                      @for (aCol of assignmentCaseColumns; track aCol.field; let i = $index; let last = $last) {
+                        @if (last) {
+                          <div class="sub-table-cell-last text-truncate"></div>
+                        } @else {
+                          <div [class.text-primary]="i === 0" [style.width]="aCol.width || '160px'"
+                               class="sub-data-cell text-truncate"> {{ rowData[aCol.field] }}
+                          </div>
+                        }
+                      }
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            }
+
+
+            <!-- LEVEL 2: Eligibility  HEADER DATA -->
+            @if (rowNode.level === 2 && rowNode.parent?.data?.caseName === 'Eligibility') {
+              @if (rowNode.parent?.children?.[0] === rowNode.node) {
+                <tr class="detail-header-row header-border-fix">
+                  <td [attr.colspan]="caseColumns.length" class="p-0">
+                    <div class="sub-table-header-base indent-140">
+                      <div class="sub-table-header-spacer"></div>
+                      <div class="sub-table-header-track">
+                        @for (eCol of eligibilityCaseColumns; track eCol.field; let last = $last) {
+                          @if (last) {
+                            <div class="sub-header-cell-last">{{ eCol.header }}</div>
+                          } @else {
+                            <div [style.width]="$any(eCol).width || '160px'"
+                                 class="sub-header-cell text-black text-truncate">
+                              {{ eCol.header }}
+                            </div>
+                          }
+                        }
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              }
+              <!-- LEVEL 2: Eligibility  BODY  Data -->
+              <tr [ttRow]="rowNode" class="detail-data-row eligibility-data-row">
+                <td [attr.colspan]="caseColumns.length" class="p-0">
+                  <div class="sub-table-row-base indent-140"
+                       [ngClass]="rowNode.parent?.children?.indexOf(rowNode.node) % 2 === 0 ? 'bg-sub-white' : 'bg-sub-grey'">
+                    <div class="sub-table-data-spacer">
+                       <p-treetable-toggler [rowNode]="rowNode"></p-treetable-toggler>
+                      @let level2Icon = getDynamicIcon(rowNode);
+                      @if (level2Icon.isImage) {
+                        <img [src]="level2Icon.value" class="sub-row-img-icon" alt="icon">
+                      } @else {
+                        <i class="pi pi-check"></i>
+                      }
+                    </div>
+                    <div class="sub-table-data-track">
+                      @for (elCol of eligibilityCaseColumns; track elCol.field; let i = $index; let last = $last) {
+                        @if (last) {
+                          <div class="sub-data-cell-last text-black text-truncate">{{ rowData[elCol.field] }}</div>
+                        } @else {
+                          <div [class.text-primary]="i === 0" [style.width]="$any(elCol).width || '160px'"
+                               class="sub-data-cell text-dark text-truncate">
+                            {{ rowData[elCol.field] }}
+                          </div>
+                        }
+                      }
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            }
+
+
+            <!-- LEVEL 2: Medical/Mental Health HEADER Data -->
+            @if (rowNode.level === 2 && rowNode.parent?.data.caseName === 'Medical/Mental Health') {
+              @if (rowNode.parent?.children?.[0] === rowNode.node) {
+                <tr [ttRow]="rowNode" class="detail-header-row header-border-fix">
+                  <td [attr.colspan]="caseColumns.length" class="p-0">
+                    <div class="sub-table-header-base indent-140">
+                      <div class="sub-table-header-spacer"></div>
+                      <div class="sub-table-header-track">
+                        @for (mCol of medicalCaseColumns; track mCol.field; let i = $index; let last = $last) {
+                          @if (last) {
+                            <div class="sub-header-cell-last"
+                                 [ngClass]="i === 0 ? 'text-primary-force' : 'text-dark-force'">
+                              {{ mCol.header }}
+                            </div>
+                          } @else {
+                            <div [style.width]="mCol.width" class="sub-header-cell text-dark text-truncate">
+                              {{ mCol.header }}
+                            </div>
+                          }
+                        }
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              }
+              <!-- LEVEL 2: Medical/Mental Health BODY Data -->
+              <tr [ttRow]="rowNode" class="detail-data-row medical-data-row">
+                <td [attr.colspan]="caseColumns.length" class="p-0">
+                  <div class="sub-table-row-base indent-140"
+                       [ngClass]="rowNode.parent?.children?.indexOf(rowNode.node) % 2 === 0 ? 'bg-sub-white': 'bg-sub-grey'">
+                    <div class="sub-table-data-spacer">
+                       <p-treetable-toggler [rowNode]="rowNode"></p-treetable-toggler>
+                      @let level2Icon = getDynamicIcon(rowNode);
+                      @if (level2Icon.isImage) {
+                        <img [src]="level2Icon.value" class="sub-row-img-icon" alt="icon">
+                      } @else {
+                        <i class="pi pi-plus-circle text-danger"></i>
+                      }
+                    </div>
+                    <div class="sub-table-data-track">
+                      @for (mCol of medicalCaseColumns; track mCol.field; let i = $index; let last = $last) {
+                        @if (last) {
+                          <div class="sub-data-cell-last text-truncate"
+                               [ngClass]="i === 0 ? 'text-primary-force' : 'text-dark-force'">
+                            {{ rowData[mCol.field] }}
+                          </div>
+                        } @else {
+                          <div [style.width]="mCol.width" class="sub-data-cell text-truncate"
+                               [ngClass]="i === 0 ? 'text-primary-force' : 'text-dark-force'">{{ rowData[mCol.field] }}
+                          </div>
+                        }
+                      }
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            }
+
+            <!-- LEVEL 2: Income/Resources HEADER DATA -->
+            @if (rowNode.level === 2 && rowNode.parent?.data?.caseName === 'Income/Resources') {
+              @if (rowNode.parent?.children?.[0] === rowNode.node) {
+                <tr [ttRow]="rowNode" class="detail-header-row header-border-fix">
+                  <td [attr.colspan]="caseColumns.length" class="p-0">
+                    <div class="sub-table-header-base indent-140">
+                      <div class="sub-table-header-spacer"></div>
+                      <div class="sub-table-header-track">
+                        @for (inCol of incomeCaseColumns; track inCol.field; let last = $last) {
+                          @if (last) {
+                            <div class="sub-header-cell-last">
+                              {{ inCol.header }}
+                            </div>
+                          } @else {
+                            <div [style.width]="inCol.width" class="sub-header-cell">
+                              {{ inCol.header }}
+                            </div>
+                          }
+                        }
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              }
+
+              <!-- LEVEL 2: Income/Resources BODY DATA -->
+              <tr [ttRow]="rowNode" class="detail-data-row income-data-row">
+                <td [attr.colspan]="caseColumns.length" class="p-0">
+                  <div class="sub-table-row-base indent-140">
+                    <div class="sub-table-data-spacer ">
+                      <p-treetable-toggler [rowNode]="rowNode"></p-treetable-toggler>
+                      @let level2Icon = getDynamicIcon(rowNode);
+                      @if (level2Icon.isImage) {
+                        <img [src]="level2Icon.value" class="sub-row-img-icon" alt="icon">
+                      } @else {
+                        <i class="pi pi-wallet text-green"></i>
+                      }
+                    </div>
+                    <div class="sub-table-data-track">
+                      @for (inCol of incomeCaseColumns; track inCol.field; let i = $index; let last = $last) {
+                        @if (last) {
+                          <div class="sub-data-cell-last text-truncate"
+                               [ngClass]="i === 0 ? 'text-primary-force' : 'text-dark-force'">
+                            {{ rowData[inCol.field] }}
+                          </div>
+                        } @else {
+                          <div [style.width]="inCol.width" class="px-2 text-dark text-truncate">
+                            {{ rowData[inCol.field] }}
+                          </div>
+                        }
+                      }
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            }
+
+            <!-- LEVEL 2 MEETING HEADER DATA -->
+            @if (rowNode.level === 2 && rowNode.parent?.data?.caseName === 'Meetings') {
+              @if (rowNode.parent?.children?.[0] === rowNode.node) {
+                <tr [ttRow]="rowNode" class="detail-header-row header-border-fix">
+                  <td [attr.colspan]="caseColumns.length" class="p-0">
+                    <div class="sub-table-header-base indent-140">
+                      <div class="sub-table-header-spacer"></div>
+                      <div class="sub-table-header-track">
+                        @for (metCol of meetingCaseColumns; track metCol.field; let last = $last) {
+                          @if (last) {
+                            <div class="sub-header-cell-last">
+                              {{ metCol.header }}
+                            </div>
+                          } @else {
+                            <div [style.width]="$any(metCol).width || '160px'" class="sub-header-cell">
+                              {{ metCol.header }}
+                            </div>
+                          }
+                        }
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              }
+            }
+ 
+
+          </ng-template>
+        </p-treetable>
+      </div>
+    </div>
+  </div>
+</div>

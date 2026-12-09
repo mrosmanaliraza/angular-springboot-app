@@ -1,0 +1,19 @@
+@reference "../../../styles.css";
+
+
+
+
+:host ::ng-deep .student-table .p-datatable-thead > tr.main-header-row > th {
+  @apply bg-gray-300! text-[#002d62]! font-normal! truncate! border-b! border-r! border-solid! border-b-white!
+   border-r-white! leading-normal! text-xs! h-4! py-0! px-2! align-middle! box-border!;
+  font-family: inherit !important;
+}
+
+:host ::ng-deep .student-table .p-datatable-tbody > tr.main-data-row > td {
+  @apply border-0! text-[#002d62]! text-xs! font-normal! truncate! h-5! leading-[1.2]! py-[2px]! px-2! m-0! text-left! bg-transparent! 
+  overflow-hidden! text-ellipsis!;
+  font-family: inherit !important;
+} 
+
+
+

@@ -1,0 +1,39 @@
+
+<!-- @for (item of studentService.studentData() ; track $index) {
+    <ul>
+        <li class="px-4"> {{item.studentFullName}}</li>
+    </ul>
+
+} -->
+
+<div>
+    <!-- [value]="activeStudents()" -->
+    <p-table [value]="isStudent()" [columns]="STUD_MAIN_COLUMNS()" class="student-table "  tableStyleClass="table-fixed">
+        <ng-template #header let-columns>
+          <tr class="main-header-row">
+            @for (col of columns; track col.field; let last = $last) {
+                <th [style.width]="col.width" class="px-2"> {{ col.header }} </th>
+            }
+         </tr>
+        </ng-template>
+
+        <ng-template #body let-rowData let-columns="columns">
+          <tr class="main-data-row hover:bg-gray-100 m-0">
+          
+                @for (col of columns; track $index) {
+            <td  class="">
+                <!-- @if (col.field === 'firstName' ||  col.field === 'email') { -->
+                  <div [style.width]="col.width" class="px-2">{{rowData[col.field]}}</div>  
+                <!-- } -->
+                     <!-- show 3 or more specific columns without chaining lots  -->
+                <!-- @if (['firstName', 'email'].includes(col.field)) {
+                  <div class="px-1 truncate">{{ rowData[col.field] }}</div>
+                } -->
+
+            </td>
+           }
+         
+          </tr>
+        </ng-template>
+    </p-table>
+</div>

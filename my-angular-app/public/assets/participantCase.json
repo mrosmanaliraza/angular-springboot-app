@@ -1,0 +1,930 @@
+[
+  {
+    "data": {
+      "caseName": "Family One",
+      "caseId": "70001",
+      "caseType": "CPS Family",
+      "caseDetail": "Out-of-Home",
+      "actions": "Actions",
+      "openDate": "03/23/2025",
+      "assignType": "Primary",
+      "address": "PO Box 22...",
+      "primaryWorker": "Angler",
+      "expandedicon": "user-folder.png",
+      "collapsedicon": "assets/icons/user-folder.png"
+    },
+    "expandedicon": "pi pi-folder-open",
+    "collapsedicon": "pi pi-folder case-icon",
+    "children": [
+      {
+        "data": {
+          "caseName": "Activity Notes",
+          "icon": "activity-notes.png",
+          "customicon": "assets/icons/activity-notes.png"
+        },
+        "children": [
+          {
+            "data": {
+              "activityName": "Initial Contact",
+              "participant": "Bush",
+              "activityDate": "2026-11-25",
+              "contactMethod": "Phone",
+              "durationMinutes": 20,
+              "status": "Completed"
+            }
+          }
+        ]
+      },
+      {
+        "data": {
+          "caseName": "Assignment",
+          "icon": "assignment1.png",
+          "customicon":  "assets/icons/assignment1.png"
+        },
+        "children": [
+          {
+            "data": {
+              "assignee": "John Doe",
+              "role": "Secondary Worker",
+              "startDate": "01/15/2026",
+              "endDate": "04/15/2026",
+              "status": "Active"
+            }
+          }
+        ]
+      },
+      {
+        "data": {
+          "caseName": "Court/Legal",
+          "icon": "court.png"
+        }
+      },
+      {
+        "data": {
+          "caseName": "Education",
+          "icon": "education1.png",
+          "customicon":"assets/icons/education1.png"
+        },
+        "children": [
+          {
+            "data": {
+              "courseName": "Introduction to Computer Science",
+              "caseManager": "Sarah Smith",
+              "status": "Active",
+              "priority": "High",
+              "lastInteraction": "2026-05-01",
+              "progressPercentage": 75
+            }
+          },
+          {
+            "data": {
+              "courseName": "Data Science 101",
+              "caseManager": "Mark Jones",
+              "status": "Needs Intervention",
+              "priority": "Medium",
+              "lastInteraction": "2026-05-03",
+              "progressPercentage": 40
+            }
+          }
+        ]
+      },
+      {
+        "data": {
+          "caseName": "Eligibility",
+          "icon": "check.png",
+          "customicon": "assets/icons/check.png"
+        },
+        "children": [
+          {
+            "data": {
+              "eligibilityType": "Medicaid",
+              "status": "Eligible",
+              "effectiveDate": "02/01/2026"
+            }
+          }
+        ]
+      },
+      {
+        "data": {
+          "caseName": "Income/Resources",
+          "icon": "income.png",
+          "customicon": "assets/icons/income.png"
+        },
+        "children": [
+          {
+            "data": {
+              "source": "SSI",
+              "amount": "$750.00",
+              "frequency": "Monthly",
+              "effectiveDate": "01/01/2025"
+            }
+          }
+        ]
+      },
+      {
+        "data": {
+          "caseName": "Initial Assessment",
+          "icon": "Initial.png"
+        }
+      },
+      {
+        "data": {
+          "caseName": "Intake/Referral",
+          "icon": "pi pi-mobile"
+        }
+      },
+      {
+        "data": {
+          "caseName": "Medical/Mental Health",
+          "icon": "medical.png",
+          "customicon": "assets/icons/medical.png"
+        },
+        "children": [
+          {
+            "data": {
+              "provider": "General Hospital",
+              "type": "Psychological",
+              "entryDate": "04/10/2025",
+              "status": "Completed"
+            }
+          }
+        ]
+      },
+      {
+        "data": {
+          "caseName": "Meetings",
+          "icon": "meeting1.png",
+          "customicon":"assets/icons/meeting1.png"
+        },
+        "children":[
+          {
+            "data":{
+              "participant": "John Doe",
+              "role": "Project Manager",
+              "status": "Attending"
+            }
+          }
+        ]
+      },
+      {
+        "data": {
+          "caseName": "On-Going Templates",
+          "icon": "pi pi-table"
+        }
+      },
+      {
+        "data": {
+          "caseName": "Out-of-Town Requests",
+          "icon": "pi pi-send"
+        }
+      },
+      {
+        "data": {
+          "caseName": "Payment",
+          "icon": "payment.png"
+        }
+      },
+      {
+        "data": {
+          "caseName": "Placement Requests",
+          "icon": "request.png"
+        }
+      },
+      {
+        "data": {
+          "caseName": "Placement/Services",
+          "icon": "home.png",
+          "customicon": "assets/icons/home.png"
+        },
+        "children": [
+          {
+            "data": {
+              "Placement": "OOPH",
+              "Participant": "Bush",
+              "Begin Date": "08/29/2025",
+              "End Date": "",
+              "End Reason": "",
+              "THV With": "",
+              "Provider": "Graham",
+              "Service": "Unlicensed Relative Unpaid"
+            }
+          },
+          {
+            "data": {
+              "Placement": "OOPH",
+              "Participant": "Bush",
+              "Begin Date": "08/27/2025",
+              "End Date": "08/28/2025",
+              "End Reason": "Placement w/ Relative Caretaker",
+              "THV With": "",
+              "Provider": "Central",
+              "Service": "Medical Hospital Plcmt-UnPd"
+            }
+          },
+          {
+            "data": {
+              "Placement": "OOPH",
+              "Participant": "Bush",
+              "Begin Date": "04/21/2025",
+              "End Date": "",
+              "End Reason": "",
+              "THV With": "",
+              "Provider": "Ab...",
+              "Service": "Foster Home (6-11)"
+            },
+            "children": [
+              {
+                "data": {
+                  "Rate Setting": "Foster Rate Setting",
+                  "Type": "Initial Rate Setting",
+                  "Begin Date": "05/14/2025",
+                  "End Date": "06/01/2025",
+                  "Status": "Approved",
+                  "End Reason": "Other",
+                  "icon": "placement.png",
+                  "customicon": "assets/icons/placement.png"
+                }
+
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "data": {
+      "caseName": "Family Two",
+      "caseId": "70002",
+      "caseType": "CPS Family",
+      "caseDetail": "Out-of-Home",
+      "actions": "Actions",
+      "openDate": "03/23/2025",
+      "assignType": "Primary",
+      "address": "PO Box 22...",
+      "primaryWorker": "Angler",
+      "expandedicon": "user-folder.png",
+      "collapsedicon": "assets/icons/user-folder.png"
+    },
+    "expandedicon": "pi pi-folder-open",
+    "collapsedicon": "pi pi-folder case-icon",
+    "children": [
+      {
+        "data": {
+          "caseName": "Activity Notes",
+          "icon": "activity-notes.png",
+          "customicon": "assets/icons/activity-notes.png"
+        },
+        "children": [
+          {
+            "data": {
+              "activityName": "Initial Contact",
+              "participant": "Bush",
+              "activityDate": "2026-11-25",
+              "contactMethod": "Phone",
+              "durationMinutes": 20,
+              "status": "Completed"
+            }
+          }
+        ]
+      },
+      {
+        "data": {
+          "caseName": "Assignment",
+          "icon": "assignment1.png",
+          "customicon":  "assets/icons/assignment1.png"
+        },
+        "children": [
+          {
+            "data": {
+              "assignee": "John Doe",
+              "role": "Secondary Worker",
+              "startDate": "01/15/2026",
+              "endDate": "04/15/2026",
+              "status": "Active"
+            }
+          }
+        ]
+      },
+      {
+        "data": {
+          "caseName": "Education",
+          "icon": "education1.png",
+          "customicon": "assets/icons/education1.png"
+        },
+        "children": [
+          {
+            "data": {
+              "courseName": "Introduction to Computer Science",
+              "caseManager": "Sarah Smith",
+              "status": "Active",
+              "priority": "High",
+              "lastInteraction": "2026-05-01",
+              "progressPercentage": 75
+            }
+          },
+          {
+            "data": {
+              "courseName": "Data Science 101",
+              "caseManager": "Mark Jones",
+              "status": "Needs Intervention",
+              "priority": "Medium",
+              "lastInteraction": "2026-05-03",
+              "progressPercentage": 40
+            }
+          },
+           {
+            "data": {
+              "courseName": "Programming Language",
+              "caseManager": "Usman Raza",
+              "status": "Needs Intervention",
+              "priority": "High",
+              "lastInteraction": "2026-12-03",
+              "progressPercentage": 80
+            }, 
+             "children": [
+              {
+                "data": {
+                "languageName": "JavaScript / TypeScript",
+                 "instructor": "Ali Khan",
+                 "startDate": "2026-09-01",
+                 "endDate": "2026-12-15",
+                  "grade": "A",
+                  "status": "In Progress",
+                   "customicon": "assets/icons/education1.png"
+                }
+              },
+              {
+                 "data": {
+                  "languageName": "Python",
+                  "instructor": "Sara Ahmed",
+                  "startDate": "2026-10-01",
+                  "endDate": "2027-01-15",
+                  "grade": "B+",
+                  "status": "Active",
+                   "customicon": "assets/icons/education1.png"
+                }
+              }
+             ]
+           },
+           {
+            "data": {
+              "courseName": "Computer Science",
+              "caseManager": "Faisal Raza",
+              "status": "Needs Intervention",
+              "priority": "High",
+              "lastInteraction": "2026-12-20",
+              "progressPercentage": 90
+            }
+          }
+        ]
+      },
+      {
+        "data": {
+          "caseName": "Eligibility",
+          "icon": "check.png",
+          "customicon": "assets/icons/check.png"
+        },
+        "children": [
+          {
+            "data": {
+              "eligibilityType": "Medicaid",
+              "status": "Eligible",
+              "effectiveDate": "02/01/2026"
+            }
+          }
+        ]
+      },
+      {
+        "data": {
+          "caseName": "Income/Resources",
+          "icon": "income.png",
+          "customicon": "assets/icons/income.png"
+        },
+        "children": [
+          {
+            "data": {
+              "source": "SSI",
+              "amount": "$750.00",
+              "frequency": "Monthly",
+              "effectiveDate": "01/01/2025"
+            }
+          }
+        ]
+      },
+      {
+        "data": {
+          "caseName": "Medical/Mental Health",
+          "icon": "medical.png",
+          "customicon": "assets/icons/medical.png"
+        },
+        "children": [
+          {
+            "data": {
+              "provider": "General Hospital",
+              "type": "Psychological",
+              "entryDate": "04/10/2025",
+              "status": "Completed"
+            }
+          }
+        ]
+      },
+      {
+        "data": {
+          "caseName": "Meetings",
+          "icon": "meeting1.png",
+          "customicon":"assets/icons/meeting1.png"
+        },
+        "children":[
+          {
+            "data":{
+              "participant": "John Doe",
+              "role": "Project Manager",
+              "status": "Attending"
+            }
+          }
+        ]
+      },
+      {
+        "data": {
+          "caseName": "Placement/Services",
+          "icon": "home.png",
+          "customicon": "assets/icons/home.png"
+        },
+        "children": [
+          {
+            "data": {
+              "Placement": "OOPH",
+              "Participant": "Bush",
+              "Begin Date": "08/29/2025",
+              "End Date": "",
+              "End Reason": "",
+              "THV With": "",
+              "Provider": "Graham",
+              "Service": "Unlicensed Relative Unpaid"
+            }
+          },
+          {
+            "data": {
+              "Placement": "OOPH",
+              "Participant": "Bush",
+              "Begin Date": "08/27/2025",
+              "End Date": "08/28/2025",
+              "End Reason": "Placement w/ Relative Caretaker",
+              "THV With": "",
+              "Provider": "Central",
+              "Service": "Medical Hospital Plcmt-UnPd"
+            }
+          },
+          {
+            "data": {
+              "Placement": "OOPH",
+              "Participant": "Bush",
+              "Begin Date": "04/21/2025",
+              "End Date": "",
+              "End Reason": "",
+              "THV With": "",
+              "Provider": "Ab...",
+              "Service": "Foster Home (6-11)"
+            },
+            "children": [
+              {
+                "data": {
+                  "Rate Setting": "Foster Rate Setting",
+                  "Type": "Initial Rate Setting",
+                  "Begin Date": "05/14/2025",
+                  "End Date": "06/01/2025",
+                  "Status": "Approved",
+                  "End Reason": "Other",
+                  "icon": "placement.png",
+                  "customicon": "assets/icons/home.png"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+
+  {
+    "data": {
+      "caseName": "Family Three",
+      "caseId": "70001",
+      "caseType": "CPS Family",
+      "caseDetail": "Out-of-Home",
+      "actions": "Actions",
+      "openDate": "03/23/2025",
+      "assignType": "Primary",
+      "address": "PO Box 22...",
+      "primaryWorker": "Angler",
+      "expandedicon": "user-folder.png",
+      "collapsedicon": "assets/icons/user-folder.png"
+    },
+    "expandedicon": "pi pi-folder-open",
+    "collapsedicon": "pi pi-folder case-icon",
+    "children": [
+      {
+        "data": {
+          "caseName": "Activity Notes",
+          "icon": "activity-notes.png",
+          "customicon": "assets/icons/activity-notes.png"
+        },
+        "children": [
+          {
+            "data": {
+              "Activity Name": "Initial Contact",
+              "Participant": "Bush"
+            }
+          }
+        ]
+      },
+      {
+        "data": {
+          "caseName": "Assignment",
+          "icon": "assignment1.png",
+          "customicon":  "assets/icons/assignment1.png"
+        },
+        "children": [
+          {
+            "data": {
+              "assignee": "John Doe",
+              "role": "Secondary Worker",
+              "startDate": "01/15/2026",
+              "endDate": "04/15/2026",
+              "status": "Active"
+            }
+          }
+        ]
+      },
+      {
+        "data": {
+          "caseName": "Education",
+          "icon": "education1.png",
+          "customicon": "assets/icons/education1.png"
+        },
+        "children": [
+          {
+            "data": {
+              "courseName": "Introduction to Computer Science",
+              "caseManager": "Sarah Smith",
+              "status": "Active",
+              "priority": "High",
+              "lastInteraction": "2026-05-01",
+              "progressPercentage": 75
+            }
+          },
+          {
+            "data": {
+              "courseName": "Data Science 101",
+              "caseManager": "Mark Jones",
+              "status": "Needs Intervention",
+              "priority": "Medium",
+              "lastInteraction": "2026-05-03",
+              "progressPercentage": 40
+            }
+          }
+        ]
+      },
+      {
+        "data": {
+          "caseName": "Eligibility",
+          "icon": "check.png",
+          "customicon": "assets/icons/check.png"
+        },
+        "children": [
+          {
+            "data": {
+              "eligibilityType": "Medicaid",
+              "status": "Eligible",
+              "effectiveDate": "02/01/2026"
+            }
+          }
+        ]
+      },
+      {
+        "data": {
+          "caseName": "Income/Resources",
+          "icon": "income.png",
+          "customicon": "assets/icons/income.png"
+        },
+        "children": [
+          {
+            "data": {
+              "source": "SSI",
+              "amount": "$750.00",
+              "frequency": "Monthly",
+              "effectiveDate": "01/01/2025"
+            }
+          }
+        ]
+      },
+      {
+        "data": {
+          "caseName": "Medical/Mental Health",
+          "icon": "medical.png",
+          "customicon": "assets/icons/medical.png"
+        },
+        "children": [
+          {
+            "data": {
+              "provider": "General Hospital",
+              "type": "Psychological",
+              "entryDate": "04/10/2025",
+              "status": "Completed"
+            }
+          }
+        ]
+      },
+      {
+        "data": {
+          "caseName": "Meetings",
+          "icon": "meeting1.png",
+          "customicon":"assets/icons/meeting1.png"
+        },
+        "children":[
+          {
+            "data":{
+              "participant": "John Doe",
+              "role": "Project Manager",
+              "status": "Attending"
+            }
+          }
+        ]
+      },
+      {
+        "data": {
+          "caseName": "Placement/Services",
+          "icon": "home.png",
+          "customicon": "assets/icons/home.png"
+        },
+        "children": [
+          {
+            "data": {
+              "Placement": "OOPH",
+              "Participant": "Bush",
+              "Begin Date": "08/29/2025",
+              "End Date": "",
+              "End Reason": "",
+              "THV With": "",
+              "Provider": "Graham",
+              "Service": "Unlicensed Relative Unpaid"
+            }
+          },
+          {
+            "data": {
+              "Placement": "OOPH",
+              "Participant": "Bush",
+              "Begin Date": "08/27/2025",
+              "End Date": "08/28/2025",
+              "End Reason": "Placement w/ Relative Caretaker",
+              "THV With": "",
+              "Provider": "Central",
+              "Service": "Medical Hospital Plcmt-UnPd"
+            }
+          },
+          {
+            "data": {
+              "Placement": "OOPH",
+              "Participant": "Bush",
+              "Begin Date": "04/21/2025",
+              "End Date": "",
+              "End Reason": "",
+              "THV With": "",
+              "Provider": "Ab...",
+              "Service": "Foster Home (6-11)"
+            },
+            "children": [
+              {
+                "data": {
+                  "Rate Setting": "Foster Rate Setting",
+                  "Type": "Initial Rate Setting",
+                  "Begin Date": "05/14/2025",
+                  "End Date": "06/01/2025",
+                  "Status": "Approved",
+                  "End Reason": "Other",
+                  "icon": "placement.png",
+                  "customicon": "assets/icons/placement.png"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+
+  {
+    "data": {
+      "alert": true,  
+      "select": true, 
+      "caseName": "Family Four",
+      "caseId": "70001",
+      "caseType": "CPS Family",
+      "caseDetail": "Out-of-Home",
+      "actions": "Actions",
+      "openDate": "03/23/2025",
+      "assignType": "Primary",
+      "address": "PO Box 22...",
+      "primaryWorker": "Angler",
+      "expandedicon": "user-folder.png",
+      "collapsedicon": "assets/icons/folder.png"
+    },
+    "expandedicon": "pi pi-folder-open",
+    "collapsedicon": "pi pi-folder case-icon",
+    "children": [
+      {
+        "data": {
+          "caseName": "Activity Notes",
+          "icon": "activity-notes.png",
+          "customicon": "assets/icons/activity-notes.png"
+        },
+        "children": [
+          {
+            "data": {
+              "activityName": "Initial Contact",
+              "participant": "Bush"
+            }
+          }
+        ]
+      },
+      {
+        "data": {
+          "caseName": "Assignment",
+          "icon": "assignment1.png",
+          "customicon":  "assets/icons/assignment1.png"
+        },
+        "children": [
+          {
+            "data": {
+              "assignee": "John Doe",
+              "role": "Secondary Worker",
+              "startDate": "01/15/2026",
+              "endDate": "04/15/2026",
+              "status": "Active"
+            }
+          }
+        ]
+      },
+      {
+        "data": {
+          "caseName": "Education",
+          "icon": "education1.png",
+          "customicon": "assets/icons/education1.png"
+        },
+        "children": [
+          {
+            "data": {
+              "courseName": "Introduction to Computer Science",
+              "caseManager": "Sarah Smith",
+              "status": "Active",
+              "priority": "High",
+              "lastInteraction": "2026-05-01",
+              "progressPercentage": 75
+            }
+          },
+          {
+            "data": {
+              "courseName": "Data Science 101",
+              "caseManager": "Mark Jones",
+              "status": "Needs Intervention",
+              "priority": "Medium",
+              "lastInteraction": "2026-05-03",
+              "progressPercentage": 40
+            }
+          }
+        ]
+      },
+      {
+        "data": {
+          "caseName": "Eligibility",
+          "icon": "check.png",
+          "customicon": "assets/icons/check.png"
+        },
+        "children": [
+          {
+            "data": {
+              "eligibilityType": "Medicaid",
+              "status": "Eligible",
+              "effectiveDate": "02/01/2026"
+            }
+          }
+        ]
+      },
+      {
+        "data": {
+          "caseName": "Income/Resources",
+          "icon": "income.png",
+          "customicon": "assets/icons/income.png"
+        },
+        "children": [
+          {
+            "data": {
+              "source": "SSI",
+              "amount": "$750.00",
+              "frequency": "Monthly",
+              "effectiveDate": "01/01/2025"
+            }
+          }
+        ]
+      },
+      {
+        "data": {
+          "caseName": "Medical/Mental Health",
+          "icon": "medical.png",
+          "customicon": "assets/icons/medical.png"
+        },
+        "children": [
+          {
+            "data": {
+              "provider": "General Hospital",
+              "type": "Psychological",
+              "entryDate": "04/10/2025",
+              "status": "Completed"
+            }
+          }
+        ]
+      },
+      {
+        "data": {
+          "caseName": "Meetings",
+          "icon": "meeting1.png",
+          "customicon":"assets/icons/meeting1.png"
+        },
+        "children":[
+          {
+            "data":{
+              "participant": "John Doe",
+              "role": "Project Manager",
+              "status": "Attending"
+            }
+          }
+        ]
+      },
+      {
+        "data": {
+          "caseName": "Placement/Services",
+          "icon": "home.png",
+          "customicon": "assets/icons/home.png"
+        },
+        "children": [
+          {
+            "data": {
+              "Placement": "OOPH",
+              "Participant": "Bush",
+              "Begin Date": "08/29/2025",
+              "End Date": "",
+              "End Reason": "",
+              "THV With": "",
+              "Provider": "Graham",
+              "Service": "Unlicensed Relative Unpaid"
+            }
+          },
+          {
+            "data": {
+              "Placement": "OOPH",
+              "Participant": "Bush",
+              "Begin Date": "08/27/2025",
+              "End Date": "08/28/2025",
+              "End Reason": "Placement w/ Relative Caretaker",
+              "THV With": "",
+              "Provider": "Central",
+              "Service": "Medical Hospital limit UnPaid"
+            }
+          },
+          {
+            "data": {
+              "Placement": "OOPH",
+              "Participant": "Bush",
+              "Begin Date": "04/21/2025",
+              "End Date": "",
+              "End Reason": "",
+              "THV With": "",
+              "Provider": "Ab...",
+              "Service": "Foster Home (6-11)"
+            },
+            "children": [
+              {
+                "data": {
+                  "Rate Setting": "Foster Rate Setting",
+                  "Type": "Initial Rate Setting",
+                  "Begin Date": "05/14/2025",
+                  "End Date": "06/01/2025",
+                  "Status": "Approved",
+                  "End Reason": "Other",
+                  "icon": "placement.png",
+                  "customicon": "assets/icons/placement.png"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+
+
+
+
+
+]

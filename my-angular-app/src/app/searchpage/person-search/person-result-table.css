@@ -1,0 +1,8 @@
+@reference "../../../styles.css";
+/* @import "tailwindcss"; */
+
+:host ::ng-deep .person-result-table .p-treetable-thead > tr.main-header-row > th {
+  @apply bg-gray-300! text-[#002d62]! font-normal! truncate! border-b! border-b-white! border-r! border-r-white!
+         leading-normal! text-xs! h-4! py-0! px-2! align-middle! box-border!;
+  font-family: inherit !important;
+}

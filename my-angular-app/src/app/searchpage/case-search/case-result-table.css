@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@plugin "tailwindcss-primeui";
+
+
+
+:host ::ng-deep .case-tree-table .p-treetable-thead > tr.main-header-row > th {
+  @apply bg-[#c9c9c9]! text-[#002d62]!  text-xs! font-normal! border-b! border-b-white! border-r! border-white! 
+  leading-normal! text-left!  h-3! py-0! px-2! align-middle! rounded-xs! whitespace-nowrap box-border!;
+  font-family: inherit !important;
+}
+
+/* 2. BASE BODY ROW STYLE */
+:host ::ng-deep .case-tree-table .p-treetable-tbody>tr>td {
+  @apply border-0! text-black! text-xs! font-normal! h-5! leading-[1.2]! overflow-hidden! p-[2px_4px]! text-ellipsis! 
+  whitespace-nowrap! bg-transparent!;
+  font-family: inherit !important;
+}
+
+@utility category-toggler-container {
+  @apply flex! items-center! justify-start! pr-0.75! w-full! gap-1!; 
+}
+
+/* Tighten the toggler button size and spacing */
+:host ::ng-deep .case-tree-table .p-treetable-toggler {
+  @apply !inline-flex !items-center !justify-center !w-4 !h-4 !mr-1 !p-0 text-[#002d62] cursor-pointer;
+}
+
+/* Reduce PrimeNG's default level-1 left indentation margin */
+:host ::ng-deep .case-tree-table .p-treetable-tbody > tr[aria-level="2"] .p-treetable-toggler {
+  margin-left: 0.35rem !important;
+}
+
+/* Align leaf rows (no toggler, like Court/Legal or Initial Assessment) with expandable siblings */
+:host ::ng-deep .case-tree-table .p-treetable-tbody > tr[aria-level="2"] .p-treetable-toggler[style*="hidden"] {
+  width: 0.75rem !important;
+}
+
+@utility category-icon {
+  @apply text-[13px]! inline-block align-middle text-black! w-4! shrink-0! rounded-xs!;
+}
+:host ::ng-deep .case-tree-table .sub-table-header-row th,
+:host ::ng-deep .case-tree-table .sub-table-header-base {
+  height: 1.125rem !important;
+  min-height: 1.125rem !important;
+  max-height: 1.125rem !important;
+  padding: 0 0.5rem !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  color: #374151 !important;
+  text-align: left !important;
+  white-space: nowrap !important;
+}

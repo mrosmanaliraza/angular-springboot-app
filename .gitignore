@@ -1,0 +1,9 @@
+my-angular-app/node_modules/
+my-angular-app/dist/
+my-angular-app/.angular/
+student-backend/target/
+.metadata/
+.vscode/
+.settings/
+.classpath
+.project

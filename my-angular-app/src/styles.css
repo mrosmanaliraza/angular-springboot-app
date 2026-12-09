@@ -1,0 +1,170 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import "primeicons/primeicons.css";
+@import "tailwindcss";
+@plugin "tailwindcss-primeui";
+
+
+
+/* ==========================================================================
+Your Custom Global Styles Go Below This Line
+========================================================================== */
+
+p-tabs.app-inner-tabs {
+  --navy: #002b5c; 
+  }
+
+/* 1. Reset all inner PrimeNG structural containers */
+p-tabs.app-inner-tabs .p-tablist,
+p-tabs.app-inner-tabs .p-tablist-content {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: visible !important;
+}
+
+/* 2. Set the continuous navy baseline across the entire header row */
+p-tabs.app-inner-tabs [role="tablist"] {
+  background: transparent !important;
+  border: 0 !important;
+  display: flex !important;
+  gap: 2px !important;
+  align-items: flex-end !important;
+  position: relative !important;
+  /* width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important; */
+ /* border-bottom: 2px solid var(--navy) !important; */
+}
+
+/* 3. Enforce completely identical heights, borders, and paddings for ALL tabs */
+p-tabs.app-inner-tabs [role="tab"] {
+  position: relative !important;
+  padding: 0.6rem 1.2rem !important;
+  margin: 0 !important;
+  transform: none !important;
+  transition: none !important;
+  box-shadow: none !important;
+  border: 1px solid var(--navy) !important;
+  border-bottom: none !important; 
+  @apply rounded-t-md!;
+}
+
+/* 4. Inactive tab theme coloring */
+p-tabs.app-inner-tabs [role="tab"]:not([aria-selected="true"]):not([data-p-active="true"]) {
+  background: var(--navy) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  padding: 0.6rem 1.2rem;
+  border: 1px solid var(--navy) !important;
+  border-bottom: 2px solid var(--navy) !important;
+  border-radius: 6px 6px 0 0 !important;
+  @apply rounded-t-md!;
+  @apply rounded-b-md!;
+  /*padding: 0.55rem 1.1rem;*/
+  /*border-bottom: none !important;*/
+}
+
+
+/* 5. Active tab: sits on top of the line theme coloring */
+p-tabs.app-inner-tabs [role="tab"][aria-selected="true"],
+p-tabs.app-inner-tabs .p-tablist-tab-active,
+p-tabs.app-inner-tabs [data-pc-name="tab"][data-p-active="true"] {
+  background: #ffffff !important;
+  color: var(--navy) !important;
+  font-weight: 700 !important;
+  z-index: 5 !important;
+  padding: 0.6rem 1.2rem;
+  left: 0 !important;
+  right: 0 !important;
+  margin-bottom: 0 !important;
+  transform: none !important;
+  border: 1px solid var(--navy) !important;
+  border-bottom: 1px solid #fff !important; 
+  box-shadow: 0 2px 0 0 #ffffff !important;
+  @apply rounded-t-md!;
+  /*padding: 0.8rem 1.4rem;*/
+}
+
+/* 6. The Mask: A crisp white block that shoots downward to block out the navy baseline line */
+p-tabs.app-inner-tabs [role="tab"][aria-selected="true"]::after,
+p-tabs.app-inner-tabs .p-tablist-tab-active::after,
+p-tabs.app-inner-tabs [data-pc-name="tab"][data-p-active="true"]::after {
+  content: "" !important;
+  position: absolute !important;
+  left: -1px !important;
+  right: -1px !important;
+  bottom: -3px !important; 
+  height: 4px !important;  
+  background: #ffffff !important;
+  z-index: 10 !important;
+  pointer-events: none !important;
+}
+
+/* 7. Force correct text/icon coloring inside active tabs */
+p-tabs.app-inner-tabs [data-p-active="true"] span,
+p-tabs.app-inner-tabs [data-p-active="true"] i,
+p-tabs.app-inner-tabs .p-tablist-tab-active span,
+p-tabs.app-inner-tabs .p-tablist-tab-active i {
+  color: var(--navy) !important;
+}
+
+/* 8. Fully remove PrimeNG's built-in sliding ink-bar line */
+p-tabs.app-inner-tabs .p-tablist-active-bar {
+  display: none !important;
+}
+
+  /* SERACH CASE TABLE TAIWIND CSS */
+
+@utility sub-table-header-base {
+  @apply h-4.5 min-h-4.5 max-h-4.5 mb-1 items-center rounded-xs shadow-xs divide-x divide-white text-xs font-normal 
+ text-[#002d62]! 
+}
+
+ @utility sub-table-row-base {
+  @apply h-5 min-h-5 max-h-5 flex items-center w-full py-0 text-xs text-gray-900;
+ } 
+
+@utility sub-table-grid-placement {
+  display: grid;
+  grid-template-columns: 2rem repeat(7, 6.25rem) 11rem;
+  width: fit-content;
+}
+
+@utility sub-table-grid-wide {
+  display: grid;
+  grid-template-columns: 2rem 14rem repeat(8, 7.5rem);
+  width: fit-content;
+}
+
+@utility sub-table-grid-normal {
+  display: grid;
+  grid-template-columns: 2rem repeat(8, 10rem);
+  width: fit-content;
+}
+
+@utility text-primary-force {
+  @apply text-[dodgerblue]! font-semibold!;
+}
+
+.bg-sub-white {
+  background-color: #ffffff !important;
+}
+
+.bg-sub-gray {
+ background-color: #f1f5f9 !important;
+}
+
+
+.app-inner-tabs .p-tabpanels {
+  padding: 1.25rem 0.5rem;
+  overflow: visible;
+}
+
+.app-inner-tabs .p-tabpanel {
+  position: relative;
+  z-index: 1;
+}
+
+

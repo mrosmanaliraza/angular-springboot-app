@@ -1,0 +1,99 @@
+<div class="space-y-4 text-xs text-gray-800 select-none">
+  <!-- SEARCH CRITERIA SECTION -->
+  <div>
+    <h3 class="text-sm font-bold text-[#002d62] border-b border-gray-300 pb-1 mb-4"> Search Criteria </h3>
+
+    <form (ngSubmit)="onSearch()" class="space-y-3">
+      <!-- Row 1: Last Name | First Name | Sounds Like -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center gap-x-4 gap-y-5 md:gap-y-3">
+        <label pLabel class="md:col-span-1 md:text-sm  text-gray-700 whitespace-nowrap mb-1 md:mb-0">Last Name:</label>
+        <div class="md:col-span-3">
+          <input pInputText type="text" class="w-full p-inputtext-sm" [ngModel]="filters().lastName"
+            (ngModelChange)="updateField('lastName', $event)" name="lastName" />
+        </div>
+        <!-- First Name  (2 + 3 =5) Cols-->
+        <label pLabel class="md:col-span-1 font-semibold text-gray-700 md:text-right whitespace-nowrap">First Name:</label>
+        <div class="md:col-span-3">
+          <input pInputText type="text" class="w-full p-inputtext-sm" [ngModel]="filters().firstName"
+            (ngModelChange)="updateField('firstName', $event)" name="firstName" />
+        </div>
+
+        <div class="md:col-span-4 flex items-center gap-4">
+          <p-checkbox [binary]="true" inputId="soundsLike" [ngModel]="filters().soundsLike"
+            (ngModelChange)="updateField('soundsLike', $event)" name="soundsLike" />
+          <label pLabel for="soundsLike" class="font-semibold text-gray-700  md:text-sm cursor-pointer">Sounds Like</label>
+        </div>
+      </div>
+
+      <!-- Row 2: Case ID | ZIP Code | Site -->
+        <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-2">
+        <label pLabel class="md:col-span-1 font-semibold whitespace-nowrap md:text-sm text-gray-700">Case ID:</label>
+        <div class="md:col-span-3">
+          <input pInputText type="text" class="w-full p-inputtext-sm" [ngModel]="filters().caseId"
+            (ngModelChange)="updateField('caseId', $event)" name="caseId" />
+        </div>
+
+        <label pLabel class="md:col-span-1 font-semibold text-gray-700 whitespace-nowrap md:text-right ml-2">ZIP Code:</label>
+        <div class="md:col-span-3">
+          <input pInputText type="text" class="w-full p-inputtext-sm" [ngModel]="filters().zipCode"
+            (ngModelChange)="updateField('zipCode', $event)" name="zipCode" />
+        </div>
+
+        <label pLabel class="md:col-span-1 font-semibold text-gray-700 md:text-right whitespace-nowrap ml-4">Site:</label>
+        <div class="md:col-span-3">
+          <p-select [options]="siteOptions" optionLabel="label" optionValue="value" placeholder="Select Site"
+            class="w-full p-inputtext-sm" [ngModel]="filters().site" (ngModelChange)="updateField('site', $event)"
+            name="site" />
+        </div>
+      </div>
+      <!-- Row 3: Court Case # -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+        <label pLabel class="md:col-span-1 font-semibold whitespace-nowrap md:text-sm text-gray-700">Court Case #:</label>
+        <div class="md:col-span-3">
+          <input pInputText type="text" pTooltip="Enter a number" tooltipPosition="bottom" class="w-full p-inputtext-sm"
+            [ngModel]="filters().courtCaseNumber" (ngModelChange)="updateField('courtCaseNumber', $event)"
+            name="courtCaseNumber" />
+        </div>
+      </div>
+
+      <!-- Row 4: Sort By | Date Restricted | Participant View -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+        <label class="md:col-span-1 font-semibold text-gray-700">Sort By:</label>
+        <div class="md:col-span-3">
+          <p-select [options]="sortOptions" optionLabel="label" optionValue="value" class="w-full p-inputtext-sm"
+            [ngModel]="filters().sortBy" (ngModelChange)="updateField('sortBy', $event)" name="sortBy" />
+        </div>
+
+         <div class="md:col-span-8 flex flex-row flex-wrap items-center gap-x-8 gap-y-1 md:gap-y-3 h-auto md:h-7 pl-0 md:pl-2 w-full mt-2 md:mt-0">
+        <div class="flex items-center gap-3 min-h-11 md:min-h-0 md:ml-6">
+          <p-checkbox [binary]="true" inputId="dateRestricted" [ngModel]="filters().dateRestricted"
+            (ngModelChange)="updateField('dateRestricted', $event)" name="dateRestricted" />
+          <label for="dateRestricted" class="font-semibold text-gray-700 cursor-pointer">Date Restricted</label>
+        </div>
+
+
+         <div class="flex items-center gap-3 min-h-11 md:min-h-0 md:ml-8">
+          <p-checkbox [binary]="true" inputId="participantView" [ngModel]="filters().participantView"
+            (ngModelChange)="updateField('participantView', $event)" name="participantView" />
+          <label for="participantView" class="font-semibold text-gray-700 cursor-pointer">Participant View</label>
+        </div>
+      </div>
+     </div> 
+
+      <!-- Search Button Row -->
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" (click)="onReset()"
+          class="px-4 py-1.5 text-xs font-semibold text-gray-700 bg-gray-200 hover:bg-gray-300 rounded cursor-pointer">
+          Clear
+        </button>
+        <button type="submit"
+          class="px-5 py-1.5 text-xs font-semibold text-white bg-[#002d62] hover:bg-[#001f44] rounded shadow-sm cursor-pointer">
+          Search
+        </button>
+       
+      </div>
+    </form>
+  </div>
+
+   <app-case-result-table [nodes]="casesReturned()" 
+    [emptyMessage]="appliedFilters() ? 'No cases matched your search criteria.' : 'Enter criteria above and click Search.'" />

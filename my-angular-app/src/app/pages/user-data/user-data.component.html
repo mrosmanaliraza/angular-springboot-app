@@ -1,0 +1,307 @@
+<div class="w-full max-w-full mx-auto px-2 md:px-6 py-4 font-sans">
+  <p-treetable class="case-table" [value]="participantService.treeNode()" [columns]="mainCols()" [scrollable]="true"
+    size="small">
+
+    <!-- FIRST 4 COLUMNS ICON MAIN HEADER -->
+    <ng-template #colgroup let-columns>
+      <colgroup>
+        @for (mainCol of mainCols(); track mainCol.field) {
+        <col [style.width]="mainCol.width" />
+        }
+      </colgroup>
+    </ng-template>
+
+    <!-- MAIN HEADER -->
+    <ng-template #header let-columns>
+      <tr class="main-header-row">
+        @for (mainCol of mainCols(); track mainCol.field; let last = $last) {
+        <th [style.width]="mainCol.width" [class.flex-1]="last" [class.shrink-0]="last" class="">{{mainCol.header}}</th>
+        }
+      </tr>
+    </ng-template>
+
+    <!-- MAIN TEMPLATE BODY DATA ROW BLOCK CONTENTS -->
+    <ng-template #body let-rowNode let-rowData="rowData" let="columns">
+      @if (rowNode.level === 0) {
+      <tr [ttRow]="rowNode" class="main-data-row">
+        @for (mainRow of mainCols(); track mainRow.field; let first = $first ) {
+        <td [style.width]="mainRow.width" class="border-0 p-0 text-gray-950 ">
+          @if (mainRow.field === 'alert') {
+          @if (rowData?.alret) {
+          <i class="pi pi-exclamation-circle text-red-600 alert-icon"></i>
+          }
+          }@else if (mainRow.field === 'select') {
+          @if (rowData?.select) {
+          <i class="pi pi-check-square select-icon"></i>
+          }
+          }@else if (mainRow.field === 'lock') {
+          @if (rowData.lock) {
+          <i class="pi pi-lock lock-icon"></i>
+          }
+          }@else if (mainRow.field === 'icon') {
+          <p-treetable-toggler [rowNode]="rowNode" />
+          <img [src]="rowNode.node.expanded ? 'assets/icons/folder.png' : 'assets/icons/folder.png' " alt="folder"
+            class="main-row-img-icon" />
+          }@else if (mainRow.field === 'caseName' || mainRow.field === 'actions') {
+          <span class="text-primary-force cursor-pointer "> {{rowData?.[mainRow.field]}}</span>
+          }@else {
+          {{rowData?.[mainRow.field]}}
+          }
+        </td>
+        }
+      </tr>
+      }
+      <!-- LEVEL 1: CATEGORY BARS (Activity Note, Placement / SERVICE, etc.) -->
+      @if (rowNode.level === 1 ) {
+      <tr [ttRow]="rowNode" class="catagory-row">
+        <td [attr.colspan]="mainCols().length" class="">
+          <div class="catagory-content-cell">
+            <p-treetable-toggler [rowNode]="rowNode"></p-treetable-toggler>
+            @if (rowData?.customicon) {
+            <img [src]="rowData.customicon" [alt]="rowData.casename" class="category-list-icon " />
+            }
+            <span class="catagory-text-label">{{rowData?.caseName}}</span>
+          </div>
+        </td>
+      </tr>
+      }
+
+      <!-- LEVEL 2: Activity NOTE HEADER ROW BLOCK CONTENTS-->
+      @if (rowNode.level === 2 && rowNode.parent?.data?.caseName === 'Activity Notes') {
+      @if (rowNode.parent?.children?.[0] === rowNode.node) {
+      <tr [ttRow]="rowNode">
+        <td [attr.colspan]="mainCols().length" class="p-0 border-0 h-auto">
+          <div class="sub-table-header-base">
+            <div class="sub-table-header-spacer"></div>
+            @for (actCol of subCategoryColumns()[rowNode.parent?.data?.caseName] ?? [] ; track actCol.field) {
+            <div [style.width]="actCol.width">{{actCol.header}}</div>
+            }
+          </div>
+        </td>
+      </tr>
+      }
+
+      <!--LEVEL 2 ACTIVITY NOTE BODY ROW DATA BLOCK CONTENTS -->
+      <tr [ttRow]="rowNode" class="">
+        <td [attr.colspan]="mainCols().length" class="border-0 bg-transparent! p-0!">
+          <div class="sub-table-data-base">
+            <div class="sub-table-data-spacer">
+              <p-treetable-toggler [rowNode]="rowNode"></p-treetable-toggler>
+              @if (rowNode.parent?.data?.customicon) {
+              <img [src]="rowNode.parent.data.customicon" [alt]="rowNode.parent.data.caseName"
+                class="sub-row-img-icon" />
+              }
+            </div>
+            @for (actCol of subCategoryColumns()[rowNode.parent?.data?.caseName] ?? [] ; track actCol.field; let i =
+            $index; let last = $last) {
+            <div [style.width]="actCol.width" [class.flex-1]="last" [class.shrink-0]="last"
+              [ngClass]="i === 0 ? 'text-primary-force' : 'text-dark-force'">{{rowData?.[actCol.field]}}</div>
+            }
+          </div>
+        </td>
+      </tr>
+      }
+
+
+      <!-- LEVEL 2: ASSIGNMENT HEADER ROW DATA BLOCK CONTENTS -->
+      @if (rowNode.level === 2 && rowNode.parent?.data?.caseName === 'Assignment') {
+      @let isEvenRow = (rowNode.parent?.data?.children?.indexOf(rowNode.node) ?? 0) % 2 === 1;
+      @if (rowNode.parent?.children?.[0] === rowNode.node) {
+      <tr [ttRow]="rowNode" class="detail-header-row header-border-fix">
+        <td [attr.colspan]="mainCols().length" class="p-0 border-0 h-auto">
+          <div class="sub-table-header-base">
+            <div class="sub-table-header-spacer"></div>
+            @for (assCol of subCategoryColumns()[rowNode.parent?.data?.caseName] ?? []; track assCol.field; let last =
+            $last) {
+            <div [style.width]="assCol.width" [class.flex-1]="last" [class.shrink-0]="last" class="px-2">{{
+              assCol.header
+              }} </div>
+            }
+          </div>
+        </td>
+      </tr>
+      }
+      <!-- LEVEL 2: ASSIGNMENT BODY ROW DATA BLOCK CONTENTS -->
+      <tr [ttRow]="rowNode" [class.bg-white]="!isEvenRow" [class.bg-gray-100]="isEvenRow"
+        class="detail-data-row data-border-fix">
+        <td [attr.colspan]="mainCols().length" class="p-0 border-0 h-auto">
+          <div class="sub-table-data-base">
+            <div class="sub-table-data-spacer">
+              <p-treetable-toggler [rowNode]="rowNode"></p-treetable-toggler>
+              @if (rowNode.parent?.data?.customicon){
+              <img [src]="rowNode.parent.data.customicon" [alt]="rowNode.parent.data.caseName"
+                class="sub-row-img-icon" />
+              }
+            </div>
+            @for (assCol of subCategoryColumns()[rowNode.parent?.data?.caseName] ?? []; track assCol.field; let last =
+            $last) {
+            <div [style.width]="assCol.width" class="px-2 text-truncate">{{rowData[assCol.field]}}
+            </div>
+            }
+          </div>
+        </td>
+      </tr>
+      }
+
+
+
+      <!-- LEVEL 2: EDUCATION HEADER ROW DATA BLOCK CONTENTS -->
+      @if (rowNode.level === 2 && rowNode.parent?.data?.caseName === 'Education') {
+      @let isEvenRow = (rowNode.parent?.children?.indexOf(rowNode.node) ?? 0 ) % 2 === 1;
+      @if (rowNode.parent?.children?.[0] === rowNode.node) {
+      <tr [ttRow]="rowNode" class="detail-header-row header-border-fix">
+        <td [attr.colspan]="mainCols().length" class="p-0! border-0 h-auto">
+          <div class="sub-table-header-base">
+            <div class="sub-table-header-spacer"></div>
+            @for (eduCol of subCategoryColumns()[rowNode.parent?.data?.caseName] ?? []; track eduCol.field; let last =
+            $last) {
+            <div [style.width]="eduCol.width" [class.flex-1]="last" [class.shrink-0]="last" class="px-2 truncate">
+              {{eduCol.header}}
+            </div>
+            }
+          </div>
+        </td>
+      </tr>
+      }
+      <!-- LEVEL 2: EDUCATION BODY ROW DATA BLOCK -->
+      <tr [ttRow]="rowNode" [class.bg-white]="!isEvenRow" [class.bg-gray-100]="isEvenRow"
+        class="detail-data-row data-border-fix">
+        <td [attr.colspan]="mainCols().length" class="p-0 border-0 h-auto">
+          <div class="sub-table-data-base">
+            <div class="sub-table-data-spacer">
+              <p-treetable-toggler [rowNode]="rowNode"></p-treetable-toggler>
+              @if(rowNode.parent?.data?.customicon){
+              <img [src]="rowNode.parent.data.customicon" [alt]="rowNode.parent.data.casename"
+                class="sub-row-img-icon" />
+              }
+            </div>
+            @for (eduCol of subCategoryColumns()[rowNode.parent?.data?.caseName] ?? []; track eduCol.field; let last =
+            $last) {
+            <div [style.width]="eduCol.width" [class.flex-1]="last" [class.shrink-0]="last" class="px-2 text-truncate">
+              {{rowData[eduCol.field]}} </div>
+            }
+          </div>
+        </td>
+      </tr>
+      }
+
+
+      <!-- LEVEL 3: EDUCATION HEADER ROW DATA BLOCK CONTENTS -->
+      @if (rowNode.level === 3 && rowNode.parent?.parent?.data?.caseName === 'Education') {
+     @let isEvenRow = (rowNode?.parent?.children?.indexOf(rowNode.node) ?? 0) % 2 === 1;
+       @if (rowNode.parent?.children?.[0] === rowNode.node) {
+      <tr [ttRow]="rowNode">
+        <td [attr.colspan]="mainCols().length" class="border-0 p-0! m-0!">
+          <div class="sub-table-header-base bg-transparent! divide-x-0!">
+            <div class="sub-table-inner-header-spacer"></div>
+            <div class="flex shrink-0 divide-x divide-white">
+              @for (eduCol of educationSubColumns(); track eduCol.field; let last = $last) {
+              <div [style.width]="eduCol.width" class="px-2 shrink-0 bg-gray-300 truncate">
+                {{ eduCol.header }}
+              </div>
+              }
+            </div>
+          </div>
+        </td>
+      </tr>
+      }
+      
+         <tr [ttRow]="rowNode" [class.bg-gray-100]="!isEvenRow" [class.bg-white]="isEvenRow"
+        class="detail-data-row data-border-fix">
+        <td [attr.colspan]="mainCols().length" class="p-0 border-0 h-auto">
+          <div class="sub-table-data-base">
+            <div class="sub-table-inner-data-spacer ">
+              <p-treetable-toggler [rowNode]="rowNode"></p-treetable-toggler>
+              @if(rowData?.customicon){
+              <img [src]="rowData.customicon" [alt]="rowData.casename"class="sub-row-img-icon" />
+              }
+            </div>
+            @for (eduCol of educationSubColumns(); track eduCol.field; let last = $last) {
+            <div [style.width]="eduCol.width" [class.flex-1]="last" [class.shrink-0]="last" class="px-2 text-truncate">
+              {{rowData[eduCol.field]}} </div>
+            }
+          </div>
+        </td>
+      </tr>
+
+      }
+
+
+      <!-- LEVEL 2: PLACEMENT / SERVICE HEADER ROW DATA BLOCk CONTENTS-->
+      @if(rowNode.level === 2 && rowNode.parent?.data?.caseName === 'Placement/Services') {
+      @let isEvenRow = (rowNode.parent?.children?.indexOf(rowNode.node) ?? 0) % 2 === 1;
+      @if (rowNode.parent?.children?.[0] === rowNode.node) {
+      <tr [ttRow]="rowNode">
+        <td [attr.colspan]="mainCols().length" class="border-0 p-0">
+          <div class="sub-table-header-base">
+            <div class="sub-table-header-spacer"></div>
+            @for (placCol of subCategoryColumns()[rowNode.parent?.data?.caseName] ?? []; track placCol.field; let last =
+            $last) {
+            <div [style.width]="placCol.width" [class.flex-1]="last">{{placCol.header}}</div>
+            }
+          </div>
+        </td>
+      </tr>
+      }
+      <!-- LEVEL 2: PLACEMENT / SERVICE  BODY ROW BLOCK CONTENTS-->
+      <tr [ttRow]="rowNode" [class.bg-white]="!isEvenRow" [class.bg-gray-100]="isEvenRow">
+        <td [attr.colspan]="mainCols().length" class="border-0 bg-transparent! p-0!">
+          <div class="sub-table-data-base">
+            <div class="sub-table-data-spacer">
+              <p-treetable-toggler [rowNode]="rowNode"></p-treetable-toggler>
+              @if(rowNode.parent?.data?.customicon){
+              <img [src]="rowNode.parent.data.customicon" [alt]="rowNode.parent.data.caseName"
+                class="sub-row-img-icon" />
+              }
+            </div>
+            @for (placCol of subCategoryColumns()[rowNode.parent?.data?.caseName] ?? []; track placCol.field; let last =
+            $last; let i = $index) {
+            <div [style.width]="placCol.width" [class.flex-1]="last" [class.shrink-0]="last" [ngClass]="i === 0 ? 
+            'text-primary-force' : 'text-dark-force'" class="shrink-0 truncate"> {{rowData?. [placCol.field]}}</div>
+            }
+          </div>
+        </td>
+      </tr>
+      }
+
+
+      <!-- LEVEL 3: RATE SETTING HEADER ROW DATA BLOCK CONTENTS -->
+      @if(rowNode.level === 3 && rowNode.parent?.parent?.data?.caseName === 'Placement/Services'){
+      @if (rowNode.parent?.children?.[0] === rowNode.node) {
+      <tr [ttRow]="rowNode">
+        <td [attr.colspan]="mainCols().length" class="border-0 p-0! m-0!">
+          <div class="sub-table-header-base  bg-transparent! divider-x-0!">
+            <div class="sub-table-inner-header-spacer"></div>
+            <div class="flex shrink-0 divide-x divide-white">
+              @for (ratCol of rateSettingColumns(); track ratCol.field; let last = $last ){
+              <div [style.width]="ratCol.width" class="px-2 shrink-0 bg-gray-300"> {{ratCol.header}}</div>
+              }
+            </div>
+          </div>
+        </td>
+      </tr>
+      }
+      <!-- LEVEL 3: RATE SETTING BODY ROW DATA BLOCK CONTENT-->
+      <tr [ttRow]="rowNode">
+        <td [attr.colspan]="mainCols().length" class="border-0 p-0! text-gray-900!">
+          <div class="sub-table-data-base">
+            <div class="sub-table-inner-data-spacer">
+              <p-treetable-toggler [rowNode]="rowNode"></p-treetable-toggler>
+              @if(rowData?.customicon){
+              <img [src]="rowData.customicon" [alt]="rowData.caseName" class="sub-row-img-icon">
+              }
+            </div>
+            @for (ratCol of rateSettingColumns(); track ratCol.field; let last = $last ){
+            <div [style.width]="ratCol.width" [class.flex-1]="last" [class.shrink-0]="last" class="px-2 truncate">
+              {{rowData?.[ratCol.field]}}</div>
+            }
+          </div>
+        </td>
+      </tr>
+      }
+
+
+
+    </ng-template>
+  </p-treetable>
+</div>

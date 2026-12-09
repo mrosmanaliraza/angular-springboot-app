@@ -1,0 +1,182 @@
+@reference "../../../styles.css";
+@import "tailwindcss";
+
+
+:host ::ng-deep .case-table .p-treetable-thead > tr.main-header-row > th {
+  @apply bg-gray-300! text-[#002d62]! font-normal! truncate! border-b! border-b-white! border-r! border-r-white!
+         leading-normal! text-xs! h-4! py-0! px-2! align-middle! box-border!;
+  font-family: inherit !important;
+}
+
+
+:host ::ng-deep .case-table .p-treetable-thead > tr.main-header-row > th:last-child {
+  @apply border-r-0!;
+}
+/* Table Body Hover Rows */
+:host ::ng-deep .case-table tr.main-data-row:hover,
+:host ::ng-deep .case-table tr.main-data-row:hover > td {
+  background: #e5e7eb!important; /* Tailwind red-400 */
+  background-color:#e5e7eb !important;
+  cursor: pointer !important;
+  @apply rounded-sm!;
+}
+
+
+/* Table Body Cells */
+/* :host ::ng-deep .case-table tbody > tr.main-data-row > td {
+    @apply h-1.5! text-xs! px-2! py-0.5! font-normal align-middle whitespace-nowrap! box-border! truncate!;
+    height: 24px !important;
+   line-height: 1.2 !important;
+    font-family: inherit !important;
+} */
+ /* Center-align only the first 4 functional columns (Checkbox, Toggler, Lock, Icon) */
+:host ::ng-deep .case-tree-table .p-treetable-thead > tr.main-header-row > th:nth-child(-n+4),
+:host ::ng-deep .case-tree-table .p-treetable-tbody > tr.main-data-row > td:nth-child(-n+4) {
+  @apply text-center!;
+}
+
+:host ::ng-deep .case-tree-table .p-treetable-thead > tr.main-header-row > th,
+:host ::ng-deep .case-tree-table .p-treetable-tbody > tr.main-data-row > td {
+  @apply border-r border-white border-b border-b-white text-left;
+  }
+
+/* :host ::ng-deep .case-table .p-treetable-tbody>tr.main-data-row>td {
+  @apply border-0! text-xs! font-normal! truncate!  h-5! leading-[1.2]! overflow-hidden! p-[2px_4px]! text-ellipsis! 
+  whitespace-nowrap! bg-transparent!;
+  font-family: inherit !important;
+} */
+
+:host ::ng-deep .case-table .p-treetable-tbody > tr.main-data-row > td {
+  @apply border-0! text-xs!  text-[#002d62]! font-normal! truncate! h-5! leading-[1.2]! py-[2px]! px-2! text-left! bg-transparent! 
+  overflow-hidden! text-ellipsis!;
+  font-family: inherit !important;
+}
+
+
+
+:host ::ng-deep .case-table .p-treetable-toggler  {
+    @apply inline-flex! items-center! justify-center! text-[#1f4f7f]! cursor-pointer h-2.5! w-3! m-0! 
+   rounded-full! transition-colors! py-0.5!;
+}
+
+
+:host ::ng-deep .case-table .p-treetable-tbody > tr.catagory-row > td {
+  @apply overflow-visible! text-clip! bg-transparent! whitespace-nowrap! border-none!;
+    height: 20px !important;
+    line-height: 1.1 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+:host ::ng-deep .case-table .p-treetable-tbody > tr.catagory-row .catagory-content-cell {
+@apply gap-1.5! pl-2! ml-2!;
+}
+
+:host ::ng-deep .case-table .catagory-content-cell .p-treetable-toggler,
+:host ::ng-deep .case-table .catagory-content-cell .img,
+:host ::ng-deep .case-table .catagory-content-cell .i {
+  display: inline-flex !important;
+  align-items: center !important;
+  vertical-align: middle !important;
+}
+
+@utility main-row-img-icon {
+  @apply  w-4.5! h-5! object-contain! inline-block align-middle shrink-0 mr-2;
+}
+
+@utility category-list-icon {
+  @apply text-[13px]! inline-block align-middle text-black! w-5! h-4! shrink-0! rounded-xs!;
+}
+
+@utility sub-row-img-icon {
+  @apply  w-4.5! h-5! object-contain! inline-block align-middle shrink-0 mr-2;
+}
+
+@utility catagory-text-label {
+@apply text-[#002d62]! text-[13px]! font-normal! leading-normal truncate!;
+}
+
+@utility catagory-content-cell {
+  @apply flex! items-center! gap-1! ml-[-20px]! px-0! pl-35!  w-max! overflow-visible!;
+}
+
+@utility sub-table-header-base {
+  @apply h-4.5 max-h-4.5! min-h-4.5! flex items-center px-2!  w-fit py-0! bg-gray-300!  text-[#002d62]! truncate! text-xs! 
+  divide-x divide-white!;
+}
+
+@utility sub-table-data-base {
+  @apply h-4.5 max-h-4.5! min-h-4.5! flex items-center w-full! py-0!  text-xs! bg-transparent! border-none! leading-tight!  text-[#002d62]!;
+  min-height: 24px;
+}
+
+@utility sub-table-header-track {
+  @apply flex flex-1 items-stretch divide-x divide-white bg-gray-300 w-full pl-2! ; 
+  /* display: table-row !important;
+  table-layout: fixed !important; */
+ }
+
+ @utility sub-table-data-track {
+  @apply flex flex-1 items-stretch divide-x divide-white w-full pl-2;
+} 
+
+@utility sub-table-header-spacer {
+  @apply shrink-0! w-[180px]! h-4.5 min-h-4.5! max-h-4.5! flex items-center pr-0! gap-0! bg-transparent!;
+}
+
+@utility sub-table-data-spacer {
+  @apply shrink-0! w-[190px]! h-4.5 min-h-4.5 max-h-4.5 flex items-center justify-end pr-0! gap-0! bg-transparent!;
+}
+
+@utility sub-table-inner-header-spacer {
+  @apply shrink-0! w-[200px]! h-4.5 min-h-4.5 max-h-4.5  py-0 mt-0! flex items-center;
+  /*@apply h-4.5 min-h-4.5 max-h-4.5 flex items-center w-full py-0 mt-0 font-semibold text-xs text-gray-700*/
+  /*bg-gray-300! divide-x divide-white!;*/
+}
+
+@utility sub-table-inner-data-spacer {
+  @apply w-[210px]! border-0! shrink-0 flex items-center justify-end gap-0! pr-0!;
+  /*@apply h-4.5 min-h-4.5 max-h-4.5 flex items-center w-full py-0 text-xs text-gray-900 border-b border-gray-100;*/
+}
+
+/* @utility text-primary-force {
+  @apply text-[dodgerblue]! font-semibold!;
+} */
+ @utility text-primary-force {
+  color: dodgerblue !important;
+  font-weight: 500 !important;
+}
+
+
+@utility text-dark-force {
+  @apply text-[#212529]! font-normal!;
+}
+
+
+
+
+@utility text-truncate {
+  /* Core Truncation Rules */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  /* Typography Customizations */
+    font-size: var(--text-xs) !important;
+    font-weight: var(--font-weight-normal) !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

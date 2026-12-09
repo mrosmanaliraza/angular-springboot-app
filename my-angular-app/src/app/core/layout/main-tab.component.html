@@ -1,0 +1,34 @@
+<!-- 1. Enforce scrollable horizontally natively via PrimeNG -->
+<div
+  class="max-w-7xl mx-auto backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl p-2.5 mb-6 shadow-2xl shadow-indigo-950/50">
+
+  <p-tabs [value]="activeRouter()" class="main-tabs" scrollable>
+    <!-- 2. Clean up Tailwind layout overrides so native component behavior takes over on small viewports -->
+    <p-tablist class="flex gap-4 bg-transparent border-none">
+      @for (item of tabsNavigation(); track item.routerLink) {
+      <p-tab [value]="item.routerLink" [routerLink]="item.routerLink"
+        class="group focus:outline-none text-shadow-inherit! whitespace-nowrap">
+        <i [class]="item.icon" class="text-base mr-2"></i>
+        <span>{{ item.label }}</span>
+      </p-tab>
+      }
+    </p-tablist>
+  </p-tabs>
+
+</div>
+
+
+<div
+  class="max-w-7xl mx-auto mt-6 backdrop-blur-md bg-white rounded-2xl p-6 shadow-xl text-slate-900 border border-white/10">
+  <router-outlet></router-outlet>
+</div>
+
+
+
+
+
+
+
+<!-- <app-navbar></app-navbar>
+ <hr />
+<app-profile-editor></app-profile-editor> -->
