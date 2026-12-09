@@ -64,7 +64,7 @@ export class CaseSearchComponent {
     const criteria = this.appliedFilters();
     if (!criteria) return [];
 
-    return this.participantService.caseTree().filter((node) => {
+    return this.participantService.caseItem().filter((node) => {
       const d = node.data ?? {};
       const matchName =
         !criteria.lastName ||

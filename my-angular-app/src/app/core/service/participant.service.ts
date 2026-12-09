@@ -3,6 +3,7 @@ import { computed, Injectable, Service } from '@angular/core';
 import { ParticipantCase } from '../models/case.model';
 import { item } from '@primeuix/themes/aura-compat/breadcrumb';
 import { TreeNode } from 'primeng/api';
+import {enviroment} from '../../environments/enviroment';
 
 
 
@@ -12,13 +13,14 @@ import { TreeNode } from 'primeng/api';
 export class ParticipantService {
 
     participantResourse = httpResource<ParticipantCase[]>(
-        () => 'assets/participantCase.json',
+      () => `${enviroment.apiUrl}/cases/tree`,
+        // () => 'assets/participantCase.json',
         { defaultValue: [] }
-    )
+    );
 
 
     readonly caseList = computed(() => this.participantResourse.value().map((item) => item.data));
-    readonly allParticipant = computed(() => this.participantResourse.value.asReadonly());
+    readonly caseTree = computed(() => this.participantResourse.value.asReadonly());
     readonly treeNode = this.participantResourse.value.asReadonly();
     readonly error = this.participantResourse.error;
     readonly loadOnly = this.participantResourse.isLoading;
@@ -41,7 +43,7 @@ export class ParticipantService {
         }))
     );
 
-    readonly caseTree = computed<TreeNode[]>(() =>
+    readonly caseItem = computed<TreeNode[]>(() =>
     this.participantResourse.value().map((item) => ({
       ...item,
       data: {
