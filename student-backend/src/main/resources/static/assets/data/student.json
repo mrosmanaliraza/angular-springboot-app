@@ -1,0 +1,88 @@
+{
+  "students": [
+    {
+      "id": 1001,
+      "firstName": "Amina",
+      "lastName": "Al-Mansoori",
+      "age": 19,
+      "gender": "Female",
+      "email": "amina.mansoori@example.edu",
+      "isActive": true,
+      "gpa": 3.85,
+      "major": "Computer Science",
+      "courses": ["Data Structures", "Algorithms", "Linear Algebra"],
+      "grades": {
+        "Data Structures": 92,
+        "Algorithms": 89,
+        "Linear Algebra": 94
+      },
+      "address": {
+        "city": "Dubai",
+        "country": "UAE"
+      }
+    },
+    {
+      "id": 1002,
+      "firstName": "Liam",
+      "lastName": "O'Connor",
+      "age": 21,
+      "gender": "Male",
+      "email": "liam.oconnor@example.edu",
+      "isActive": true,
+      "gpa": 3.42,
+      "major": "Mechanical Engineering",
+      "courses": ["Thermodynamics", "Fluid Mechanics", "Calculus III"],
+      "grades": {
+        "Thermodynamics": 84,
+        "Fluid Mechanics": 79,
+        "Calculus III": 88
+      },
+      "address": {
+        "city": "Dublin",
+        "country": "Ireland"
+      }
+    },
+    {
+      "id": 1003,
+      "firstName": "Priya",
+      "lastName": "Sharma",
+      "age": 20,
+      "gender": "Female",
+      "email": "priya.sharma@example.edu",
+      "isActive": false,
+      "gpa": 3.91,
+      "major": "Data Science",
+      "courses": ["Machine Learning", "Statistics", "Python Programming"],
+      "grades": {
+        "Machine Learning": 95,
+        "Statistics": 91,
+        "Python Programming": 97
+      },
+      "address": {
+        "city": "Bengaluru",
+        "country": "India"
+      }
+    },
+    {
+      "id": 1004,
+      "firstName": "Carlos",
+      "lastName": "Mendez",
+      "age": 18,
+      "gender": "Male",
+      "email": "carlos.mendez@example.edu",
+      "isActive": true,
+      "gpa": 2.95,
+      "major": "Business Administration",
+      "courses": ["Microeconomics", "Accounting", "Marketing"],
+      "grades": {
+        "Microeconomics": 76,
+        "Accounting": 81,
+        "Marketing": 74
+      },
+      "address": {
+        "city": "Madrid",
+        "country": "Spain"
+      }
+    }
+  ]
+}
